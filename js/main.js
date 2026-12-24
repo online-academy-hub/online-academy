@@ -1117,6 +1117,58 @@
       };
     }
 
+    const chatHistory = [];
+
+    function buildSmartActionsForAiReply(userQuery, aiText) {
+      const en = isEn();
+      const combined = normalize(userQuery + " " + aiText);
+      const buttons = [];
+
+      if (hasAny(combined, ["تسجيل", "اسجل", "سجل", "فورم", "رسوم", "سعر", "اسعار", "دفعه", "واتساب", "777113054", "register", "enroll", "fees", "price", "whatsapp"])) {
+        buttons.push(`<a href="${makeWaLink("مرحباً Online Academy، أرغب في الاستفسار والتسجيل: " + userQuery)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp" : "تواصل عبر واتساب"}</a>`);
+        buttons.push(`<a href="${formUrl}" target="_blank" rel="noopener" class="oa-msg-link">📝 ${en ? "Google Form" : "نموذج التسجيل"}</a>`);
+      } else if (hasAny(combined, ["برامج", "دورات", "دوره", "انجليز", "محادثه", "ترجمه", "اطفال", "حاسوب", "icdl", "ذكاء", "programs", "courses"])) {
+        buttons.push(`<a href="programs.html" class="oa-msg-link">${en ? "Explore Programs" : "استعراض البرامج"}</a>`);
+        buttons.push(`<a href="${makeWaLink("مرحباً Online Academy، أرغب في الاستفسار عن البرامج التعليمية.")}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp" : "اسأل بواتساب"}</a>`);
+      } else if (hasAny(combined, ["شهاده", "شهادات", "تحقق", "تسلسلي", "certificate", "verify"])) {
+        buttons.push(`<a href="verify.html" class="oa-msg-link">${en ? "Verify Certificate" : "صفحة التحقق"}</a>`);
+      }
+
+      return buttons.join("");
+    }
+
+    async function askGeminiApi(userText) {
+      const apiUrl = String(cfg.googleServices?.assistantApiUrl || "").trim();
+      if (!apiUrl || !apiUrl.startsWith("https://")) return null;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        // نستخدم text/plain لتجنب CORS Preflight مع Google Apps Script
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            message: userText,
+            lang: isEn() ? "en" : "ar",
+            history: chatHistory.slice(-10)
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && data.ok && data.reply) {
+          return String(data.reply).trim();
+        }
+        return null;
+      } catch (_) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
     async function handleQuery(rawText) {
       const q = String(rawText || "").trim();
       if (!q) return;
@@ -1124,19 +1176,39 @@
 
       const typingEl = showTyping();
 
+      // 1. التحقق المباشر من رقم الشهادة (أسرع وأدق عبر سكربت الشهادات)
       const certMatch = q.match(/\bOA-[A-Za-z0-9-]{3,}\b/i);
       if (certMatch) {
         const result = await verifyCertInChat(certMatch[0].toUpperCase());
         typingEl.remove();
+        chatHistory.push({ role: "user", text: q }, { role: "model", text: result.text });
         streamBotMessage(result.text, result.actions, DEFAULT_CHIPS);
         return;
       }
 
+      // 2. المحاولة الأولى: نموذج Gemini الحقيقي عبر Google Apps Script (إذا تم تفعيل الرابط في config.js)
+      const geminiReply = await askGeminiApi(q);
+      if (geminiReply) {
+        typingEl.remove();
+        chatHistory.push({ role: "user", text: q }, { role: "model", text: geminiReply });
+        const cleanReply = geminiReply.replace(/\*\*(.*?)\*\*/g, "$1");
+        const actions = buildSmartActionsForAiReply(q, cleanReply);
+        const followChips = [
+          { ar: "ما فهمت، بسّط أكثر", en: "Explain Simpler", qAr: "ما فهمت، ممكن تبسطها لي أكثر بمثال؟", qEn: "I didn't understand, can you explain simpler?" },
+          { ar: "أريد التسجيل", en: "Register Now", qAr: "كيف أسجّل في الدورة؟", qEn: "How do I register?" },
+          { ar: "البرامج المتاحة", en: "All Programs", qAr: "ما هي البرامج المتاحة؟", qEn: "What programs do you offer?" }
+        ];
+        streamBotMessage(cleanReply, actions, followChips);
+        return;
+      }
+
+      // 3. احتياطي تلقائي ذكي إذا لم يُضاف الرابط بعد أو انقطع الاتصال
       const reply = generateReply(q);
       setTimeout(() => {
         typingEl.remove();
+        chatHistory.push({ role: "user", text: q }, { role: "model", text: reply.text });
         streamBotMessage(reply.text, reply.actions, reply.chips);
-      }, 420);
+      }, 360);
     }
 
     let greeted = false;

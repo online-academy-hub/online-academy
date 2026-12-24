@@ -42,6 +42,7 @@ window.OA_CONFIG = {
     registrationFormEmbedUrl: "https://docs.google.com/forms/d/e/1FAIpQLScrYno8kJUgainJQP7v6ZPtyEjvY6YKsJv5UWpFaOB8DRqwkQ/viewform?embedded=true",
     registrationFormDirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLScrYno8kJUgainJQP7v6ZPtyEjvY6YKsJv5UWpFaOB8DRqwkQ/viewform",
     certificateApiUrl: "https://script.google.com/macros/s/AKfycbyW0K96IfCMUrp_dh0DT8Wfn-obNcuQxnfd4t1i4RPJ8PouHMNNw7wx08aVc-nIE6bL_w/exec",
+    assistantApiUrl: "https://script.google.com/macros/s/AKfycbzCvuw3qoo5sFPKas-dQToiFoIqkVBf47jsAYnXrXBWdI5uEIcAnjl00wji8zTpUGGf/exec",
     classroomUrl: "",               // رابط Google Classroom (المرحلة العاشرة)
     meetUrl: "",                    // رابط Google Meet للمحاضرات المباشرة (المرحلة العاشرة)
     driveResourcesUrl: ""           // رابط مجلد الحقائب التعليمية في Google Drive (المرحلة العاشرة)
