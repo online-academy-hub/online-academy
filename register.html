@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سجّل في برامج Online Academy عبر نموذج Google Forms الرسمي أو عبر واتساب مباشرة.">
+  <title>التسجيل والالتحاق | Online Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0684B4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Online Academy">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .reg-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin: 0 0 24px;
+    }
+    .btn-whatsapp-reg {
+      background: #25D366;
+      color: #FFFFFF;
+      border-color: #25D366;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp-reg:hover {
+      background: #1EBE5D;
+      border-color: #1EBE5D;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 211, 102, 0.38);
+    }
+    .wa-svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+          <span>/</span>
+          <span data-ar="التسجيل والالتحاق" data-en="Registration & Enrollment">التسجيل والالتحاق</span>
+        </nav>
+        <h1 data-ar="التسجيل والالتحاق ببرامج Online Academy" data-en="Enroll in Online Academy Programs">التسجيل والالتحاق ببرامج Online Academy</h1>
+        <p data-ar="اختر الطريقة الأنسب لك: التسجيل المباشر عبر نموذج Google Forms أو التسجيل الفوري عبر واتساب." data-en="Choose your preferred way to enroll: submit our Google Form directly or register instantly via WhatsApp.">اختر الطريقة الأنسب لك: التسجيل المباشر عبر نموذج Google Forms أو التسجيل الفوري عبر واتساب.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="registration-container" class="verify-box reveal"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const box = document.getElementById("registration-container");
+      const embedUrl = window.OA_CONFIG?.googleServices?.registrationFormEmbedUrl || "";
+      const directUrl = window.OA_CONFIG?.googleServices?.registrationFormDirectUrl || "";
+      const waNum = window.OA_CONFIG?.contact?.whatsappNumber || "967777113054";
+      const waText = encodeURIComponent("مرحباً Online Academy، أرغب في التسجيل في أحد البرامج التعليمية.");
+      const waHref = `https://wa.me/${waNum}?text=${waText}`;
+
+      const waIcon = `<svg class="wa-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.41 2.08 7.77L.5 31.5l7.93-2.08A15.44 15.44 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.3c-2.46 0-4.86-.66-6.95-1.91l-.5-.3-4.7 1.23 1.25-4.58-.32-.52A12.74 12.74 0 0 1 3.2 16C3.2 8.94 8.94 3.2 16 3.2S28.8 8.94 28.8 16 23.06 28.8 16 28.8zm7.01-9.55c-.38-.19-2.26-1.12-2.61-1.24-.35-.13-.6-.19-.86.19-.25.38-.98 1.24-1.2 1.5-.22.25-.45.29-.83.1-.38-.19-1.61-.59-3.07-1.9-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.45.57-.67.19-.22.25-.38.38-.63.13-.25.06-.48-.03-.67-.1-.19-.86-2.07-1.18-2.83-.31-.74-.63-.64-.86-.65h-.73c-.25 0-.67.1-1.02.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.93c.19.25 2.68 4.09 6.5 5.74.91.39 1.62.63 2.17.8.91.29 1.74.25 2.4.15.73-.11 2.26-.92 2.58-1.81.32-.89.32-1.65.22-1.81-.09-.16-.35-.25-.73-.44z"/></svg>`;
+
+      if (embedUrl) {
+        box.innerHTML = `
+          <h2 style="margin-bottom:14px;text-align:center;" data-ar="اختر طريقة التسجيل" data-en="Choose Registration Method">اختر طريقة التسجيل</h2>
+          <div class="reg-actions-bar">
+            ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener" class="btn btn-primary" data-ar="📝 التسجيل في Google Form" data-en="📝 Register via Google Form">📝 التسجيل في Google Form</a>` : ""}
+            <a href="${waHref}" target="_blank" rel="noopener" class="btn btn-whatsapp-reg">
+              ${waIcon}
+              <span data-ar="التسجيل عبر واتساب" data-en="Register via WhatsApp">التسجيل عبر واتساب</span>
+            </a>
+          </div>
+          <iframe src="${embedUrl}" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" style="border-radius:12px;">جاري التحميل…</iframe>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="notice-box" style="border:none;background:transparent;padding:10px;">
+            <div style="font-size:2.4rem;margin-bottom:10px;">📝</div>
+            <h3 data-ar="التسجيل السريع متاح الآن عبر واتساب" data-en="Quick Registration Available via WhatsApp">التسجيل السريع متاح الآن عبر واتساب</h3>
+            <p style="margin-bottom:22px;" data-ar="يمكنك التسجيل مباشرة بالتواصل معنا عبر واتساب الأكاديمية." data-en="You can register immediately by messaging us on WhatsApp.">يمكنك التسجيل مباشرة بالتواصل معنا عبر واتساب الأكاديمية.</p>
+            <a href="${waHref}" target="_blank" rel="noopener" class="btn btn-whatsapp-reg">
+              ${waIcon}
+              <span data-ar="التسجيل عبر واتساب" data-en="Register via WhatsApp">التسجيل عبر واتساب</span>
+            </a>
+          </div>
+        `;
+      }
+
+      // Apply active language if user switched to EN
+      const savedLang = localStorage.getItem("oa_lang") || "ar";
+      if (savedLang === "en") {
+        box.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+          el.textContent = el.getAttribute("data-en");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

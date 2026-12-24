@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظام التحقق الإلكتروني من شهادات Online Academy عبر الرقم التسلسلي.">
+  <title>التحقق من الشهادات | Online Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0684B4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Online Academy">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+          <span>/</span>
+          <span data-ar="التحقق من الشهادات" data-en="Verify Certificate">التحقق من الشهادات</span>
+        </nav>
+        <h1 data-ar="التحقق الإلكتروني من الشهادات" data-en="Digital Certificate Verification">التحقق الإلكتروني من الشهادات</h1>
+        <p data-ar="أدخل رقم الشهادة للتحقق الفوري من صحتها عبر قاعدة بيانات Online Academy المحمية." data-en="Enter a certificate serial number to instantly verify its authenticity.">أدخل رقم الشهادة للتحقق الفوري من صحتها عبر قاعدة بيانات Online Academy المحمية.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="verify-box reveal">
+          <h2 style="margin-bottom:10px;" data-ar="أدخل رقم الشهادة" data-en="Enter Certificate Number">أدخل رقم الشهادة</h2>
+          <p style="color:var(--oa-text-muted);margin-bottom:20px;" data-ar="حمايةً لخصوصية الطلاب، يعرض النظام بيانات الشهادة المطابقة للرقم المُدخل فقط ولا يعرض قاعدة البيانات." data-en="To protect student privacy, only the exact matching certificate is returned—never the full database.">حمايةً لخصوصية الطلاب، يعرض النظام بيانات الشهادة المطابقة للرقم المُدخل فقط ولا يعرض قاعدة البيانات.</p>
+
+          <form id="verify-form" class="verify-form">
+            <input
+              type="text"
+              id="cert-input"
+              class="verify-input"
+              required
+              placeholder="مثال: OA-2026-0001"
+              data-placeholder-ar="مثال: OA-2026-0001"
+              data-placeholder-en="Example: OA-2026-0001"
+              autocomplete="off"
+            >
+            <button type="submit" id="verify-btn" class="btn btn-primary" data-ar="تحقّق الآن" data-en="Verify Now">تحقّق الآن</button>
+          </form>
+
+          <div id="verify-result" class="verify-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("verify-form");
+      const input = document.getElementById("cert-input");
+      const resultBox = document.getElementById("verify-result");
+      const btn = document.getElementById("verify-btn");
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      async function verifyCertificate(certId) {
+        const cleanId = certId.trim();
+        if (!cleanId) return;
+
+        const apiUrl = window.OA_CONFIG?.googleServices?.certificateApiUrl || "";
+        const isEn = document.documentElement.lang === "en";
+
+        resultBox.classList.add("show");
+
+        if (!apiUrl) {
+          resultBox.innerHTML = `
+            <div class="notice-box">
+              <h3>${isEn ? "Verification System Pending Setup" : "نظام التحقق بانتظار الربط"}</h3>
+              <p>${isEn ? "Please configure the Apps Script Web App URL in js/config.js to enable live verification." : "يرجى إدخال رابط Google Apps Script في ملف js/config.js لتفعيل التحقق المباشر."}</p>
+            </div>
+          `;
+          return;
+        }
+
+        btn.disabled = true;
+        resultBox.innerHTML = `<p style="text-align:center;font-weight:700;color:var(--oa-primary);">${isEn ? "Checking certificate record..." : "جارٍ التحقق من الشهادة في السجل الرسمي..."}</p>`;
+
+        try {
+          const url = `${apiUrl}${apiUrl.includes("?") ? "&" : "?"}cert=${encodeURIComponent(cleanId)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+
+          if (data && data.found) {
+            const c = data.certificate || data;
+            const trainerHtml = c.trainer ? `
+              <div class="cert-field">
+                <span>${isEn ? "Instructor" : "اسم المدرب"}</span>
+                <strong>${escapeHtml(c.trainer)}</strong>
+              </div>` : "";
+
+            resultBox.innerHTML = `
+              <div class="cert-card">
+                <h3 style="color:var(--oa-success);margin-bottom:6px;">✅ ${isEn ? "Valid & Verified Certificate" : "شهادة صحيحة وموثّقة"}</h3>
+                <p style="font-size:0.95rem;color:var(--oa-text-muted);">${isEn ? "Issued by Online Academy" : "صادرة رسمياً عن منصة Online Academy"}</p>
+                <div class="cert-grid">
+                  <div class="cert-field"><span>${isEn ? "Status" : "حالة الشهادة"}</span><strong>${escapeHtml(c.status || (isEn ? "Valid" : "سارية ومعتمدة"))}</strong></div>
+                  <div class="cert-field"><span>${isEn ? "Certificate ID" : "رقم الشهادة"}</span><strong>${escapeHtml(c.certificate_id || cleanId)}</strong></div>
+                  <div class="cert-field"><span>${isEn ? "Student Name" : "اسم الطالب"}</span><strong>${escapeHtml(c.student_name)}</strong></div>
+                  <div class="cert-field"><span>${isEn ? "Program" : "اسم البرنامج"}</span><strong>${escapeHtml(c.program)}</strong></div>
+                  <div class="cert-field"><span>${isEn ? "Level" : "المستوى"}</span><strong>${escapeHtml(c.level)}</strong></div>
+                  <div class="cert-field"><span>${isEn ? "Issue Date" : "تاريخ الإصدار"}</span><strong>${escapeHtml(c.issue_date)}</strong></div>
+                  ${trainerHtml}
+                </div>
+              </div>
+            `;
+          } else {
+            resultBox.innerHTML = `
+              <div class="cert-card invalid">
+                <h3 style="color:var(--oa-danger);margin-bottom:6px;">❌ ${isEn ? "Certificate Not Found" : "لم يتم العثور على شهادة بهذا الرقم"}</h3>
+                <p>${isEn ? "Please double-check the certificate number and try again, or contact Online Academy." : "يرجى التأكد من كتابة رقم الشهادة بشكل صحيح والمحاولة مرة أخرى، أو التواصل مع إدارة الأكاديمية."}</p>
+              </div>
+            `;
+          }
+        } catch (err) {
+          resultBox.innerHTML = `
+            <div class="cert-card invalid">
+              <h3 style="color:var(--oa-danger);margin-bottom:6px;">⚠️ ${isEn ? "Connection Error" : "تعذّر الاتصال بخدمة التحقق"}</h3>
+              <p>${isEn ? "Please try again in a moment." : "يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."}</p>
+            </div>
+          `;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        verifyCertificate(input.value);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const prefilled = params.get("cert");
+      if (prefilled) {
+        input.value = prefilled;
+        verifyCertificate(prefilled);
+      }
+    });
+  </script>
+</body>
+</html>
