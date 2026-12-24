@@ -510,7 +510,7 @@
   }
 
 
-  /* 12. Super Conversational AI Assistant (Context Memory + Dialect NLP + Streaming + Live Certificate Lookup) */
+  /* 12. Super Conversational AI Assistant (Real Dialogues, Founder Info, "Didn't Understand" Simplifier, Context Memory & Live Cert Lookup) */
   function initSmartAssistant() {
     if (document.getElementById("oa-chat-fab")) return;
 
@@ -524,10 +524,12 @@
         ar: "اللغة الإنجليزية",
         en: "English Language",
         href: "english.html",
-        summaryAr: "برنامج اللغة الإنجليزية يبني المهارات الأربع (القراءة، الكتابة، الاستماع، والقواعد) بخطة متدرجة تناسب المبتدئين والمتقدمين.",
-        summaryEn: "Our English Language program builds reading, writing, listening, and grammar step by step for all levels.",
-        levelsAr: "يتكوّن من 3 مسارات متدرجة:\n• المستوى التأسيسي (الحروف، المفردات الأساسية، وتكوين الجمل).\n• المستوى المتوسط (قراءة النصوص، الكتابة، والتعبير بثقة).\n• المستوى المتقدم (الكتابة الاحترافية ومناقشة الموضوعات الأكاديمية والمهنية).",
-        levelsEn: "Includes 3 progressive tracks:\n• Beginner (Foundations & everyday sentences)\n• Intermediate (Paragraph writing & fluent expression)\n• Advanced (Academic & professional mastery)",
+        summaryAr: "برنامج اللغة الإنجليزية يبني معك القراءة والكتابة والاستماع والقواعد من الصفر وحتى الإتقان عبر 3 مستويات متدرجة.",
+        simpleAr: "ببساطة شديدة 👇\nدورة اللغة الإنجليزية تعلّمك الإنجليزية خطوة بخطوة:\n1️⃣ لو مستواك صفر: نبدأ بالحروف والكلمات والجمل البسيطة.\n2️⃣ لو عندك أساس: نطوّر القراءة والكتابة والفهم.\n3️⃣ لو مستواك جيد: نوصلك للإتقان الأكاديمي والمهني.\nوكل الدروس مباشرة أونلاين من جوالك أو كمبيوترك!",
+        summaryEn: "Our English Language program builds reading, writing, listening, and grammar step by step across 3 levels.",
+        simpleEn: "Simply put: We teach you English step by step online—from beginner foundations up to advanced fluency, live from your phone or computer!",
+        levelsAr: "مسارات برنامج اللغة الإنجليزية:\n• التأسيسي: الحروف، الأصوات، المفردات الأساسية، وتكوين الجمل.\n• المتوسط: قراءة النصوص، الكتابة، والتعبير بثقة.\n• المتقدم: الكتابة الاحترافية ومناقشة الموضوعات الأكاديمية والمهنية.",
+        levelsEn: "• Beginner: Foundations & everyday sentences\n• Intermediate: Reading, writing & fluency\n• Advanced: Professional & academic mastery",
         keywords: ["انجليزي", "انجليزيه", "لغه", "قواعد", "تاسيس", "english", "grammar"]
       },
       conversation: {
@@ -535,10 +537,12 @@
         ar: "المحادثة والنطق",
         en: "Conversation & Pronunciation",
         href: "conversation.html",
-        summaryAr: "برنامج المحادثة والنطق يعتمد على جلسات حوارية مباشرة لكسر حاجز التردد، تحسين مخارج الأصوات، والتحدث بطلاقة في الحياة والعمل.",
-        summaryEn: "Conversation & Pronunciation focuses on live speaking sessions, phonetics, and building natural fluency.",
-        levelsAr: "يشمل 3 مسارات عملية:\n• محادثة الحياة اليومية (السفر، التعارف، المواقف اليومية).\n• تصحيح النطق والصوتيات (مخارج الحروف والربط الصوتي).\n• المحادثة المهنية والمقابلات الوظيفية والعروض.",
-        levelsEn: "Covers 3 practical tracks:\n• Everyday Speaking\n• Pronunciation & Phonetics Lab\n• Professional Fluency & Interviews",
+        summaryAr: "برنامج المحادثة والنطق يعتمد على جلسات حوارية مباشرة لكسر الخجل، تصحيح النطق، والتحدث بطلاقة في الحياة والعمل.",
+        simpleAr: "ببساطة شديدة 👇\nهذه الدورة مخصصة للكلام والنطق فقط بدون حشو نظري:\n1️⃣ تتكلم إنجليزي في كل جلسة مباشرة.\n2️⃣ نصحح لك نطق الكلمات ومخارج الحروف فوراً.\n3️⃣ تتدرب على مواقف حقيقية (تعارف، سفر، مقابلات عمل).",
+        summaryEn: "Conversation & Pronunciation focuses on live speaking practice, phonetics, and real-life fluency.",
+        simpleEn: "Simply put: Pure live speaking practice! You talk in every session, get instant pronunciation feedback, and practice real-life dialogues.",
+        levelsAr: "مسارات المحادثة والنطق:\n• محادثة الحياة اليومية (السفر والتعارف والمواقف اليومية).\n• تصحيح النطق والصوتيات (مخارج الحروف والربط الصوتي).\n• المحادثة المهنية والمقابلات الوظيفية.",
+        levelsEn: "• Everyday Speaking\n• Pronunciation & Phonetics Lab\n• Professional Fluency & Interviews",
         keywords: ["محادثه", "نطق", "تحدث", "طلاقه", "اتكلم", "مقابله", "صوتيات", "conversation", "speaking", "pronunciation", "fluency"]
       },
       translation: {
@@ -546,10 +550,12 @@
         ar: "الترجمة",
         en: "Translation",
         href: "translation.html",
-        summaryAr: "برنامج الترجمة يؤهلك عملياً لترجمة النصوص العامة والإدارية والتجارية والأكاديمية بين العربية والإنجليزية بأسلوب احترافي بعيداً عن الترجمة الحرفية.",
+        summaryAr: "برنامج الترجمة يؤهلك عملياً لترجمة النصوص العامة والإدارية والأكاديمية بين العربية والإنجليزية باحترافية.",
+        simpleAr: "ببساطة شديدة 👇\nدورة الترجمة تعلّمك كيف تترجم نصوصاً حقيقية بين العربي والإنجليزي بأسلوب احترافي (وليس ترجمة حرفية ركيكة)، وتشمل المقالات، الرسائل الرسمية، السير الذاتية، والمراجعة اللغوية.",
         summaryEn: "The Translation program trains you in general, administrative, and academic Arabic-English translation.",
-        levelsAr: "يتضمن 3 مستويات تطبيقية:\n• أسس الترجمة العامة وفهم السياق.\n• الترجمة الإدارية والتجارية (المراسلات والتقارير والسير الذاتية).\n• التحرير والمراجعة اللغوية وبناء المسارد.",
-        levelsEn: "Structured in 3 applied levels:\n• General Translation Foundations\n• Business & Administrative Translation\n• Editing, Proofreading & QA",
+        simpleEn: "Simply put: You learn to translate real Arabic and English documents professionally—articles, business emails, CVs, and proofreading.",
+        levelsAr: "مستويات برنامج الترجمة:\n• أسس الترجمة العامة وفهم السياق.\n• الترجمة الإدارية والتجارية (المراسلات والتقارير والسير الذاتية).\n• التحرير والمراجعة اللغوية وبناء المسارد.",
+        levelsEn: "• General Translation\n• Business & Administrative Translation\n• Editing & Quality Assurance",
         keywords: ["ترجمه", "مترجم", "نصوص", "translation", "translator"]
       },
       kids: {
@@ -557,10 +563,12 @@
         ar: "الإنجليزية للأطفال",
         en: "English for Kids",
         href: "kids-english.html",
-        summaryAr: "برنامج الإنجليزية للأطفال مصمم بأسلوب ممتع وتفاعلي يعتمد على الأصوات (Phonics)، القصص المصورة، والألعاب التعليمية لتأسيس الطفل بحب وثقة.",
-        summaryEn: "English for Kids uses phonics, stories, and interactive activities to build a joyful foundation for young learners.",
-        levelsAr: "يسير في 3 مراحل عمرية وتعليمية:\n• التأسيس والأصوات (Phonics) والمفردات.\n• القراءة المبكرة وتكوين الجمل البسيطة.\n• التحدث والتعبير بثقة عبر أنشطة ومشروعات صغيرة.",
-        levelsEn: "Organized in 3 fun stages:\n• Early Phonics & Vocabulary\n• Early Readers & Simple Sentences\n• Confident Young Speakers",
+        summaryAr: "برنامج الإنجليزية للأطفال مصمم بأسلوب ممتع وتفاعلي يعتمد على الأصوات (Phonics) والقصص والألعاب التعليمية.",
+        simpleAr: "ببساطة شديدة 👇\nنعلّم طفلك الإنجليزية بدون ملل عبر القصص والأصوات (Phonics) والألعاب التفاعلية، حتى يحب اللغة ويبدأ يقرأ ويتكلم جمل بسيطة بثقة، مع متابعة مستمرة معك كولي أمر.",
+        summaryEn: "English for Kids uses phonics, stories, and interactive games to build a joyful foundation.",
+        simpleEn: "Simply put: Fun, story-based English lessons with phonics and games so your child loves learning and speaks with confidence.",
+        levelsAr: "مراحل الإنجليزية للأطفال:\n• التأسيس والأصوات (Phonics) والمفردات.\n• القراءة المبكرة وتكوين الجمل البسيطة.\n• التحدث والتعبير بثقة عبر أنشطة ممتعة.",
+        levelsEn: "• Early Phonics\n• Early Readers\n• Confident Young Speakers",
         keywords: ["اطفال", "طفل", "ابني", "بنتي", "اولاد", "عيال", "صغار", "ابتدائي", "kids", "children", "child", "phonics"]
       },
       icdl: {
@@ -568,10 +576,12 @@
         ar: "الحاسوب وICDL",
         en: "Computer & ICDL",
         href: "icdl.html",
-        summaryAr: "برنامج الحاسوب وICDL يجهزك عملياً لسوق العمل والدراسة عبر إتقان Windows وWord وExcel وPowerPoint وأدوات الإنترنت السحابية.",
-        summaryEn: "Computer & ICDL equips you with essential Windows, Word, Excel, PowerPoint, and workplace digital skills.",
-        levelsAr: "يغطي 3 وحدات أساسية:\n• أساسيات الحاسوب ونظام Windows والإنترنت.\n• إنتاجية المستندات والعروض (Word وPowerPoint).\n• جداول البيانات والدوال والتقارير في Excel.",
-        levelsEn: "Covers 3 core modules:\n• Computer, Windows & Web Basics\n• Word & PowerPoint Productivity\n• Excel Spreadsheets & Formulas",
+        summaryAr: "برنامج الحاسوب وICDL يؤهلك لسوق العمل عبر إتقان Windows وWord وExcel وPowerPoint والإنترنت.",
+        simpleAr: "ببساطة شديدة 👇\nنعلّمك من الصفر كيف تستخدم الكمبيوتر للعمل والدراسة:\n• كتابة وتنسيق التقارير والبحوث في Word.\n• عمل الجداول والحسابات في Excel.\n• تصميم العروض في PowerPoint وإدارة الملفات والإنترنت.",
+        summaryEn: "Computer & ICDL equips you with Windows, Word, Excel, PowerPoint, and essential workplace skills.",
+        simpleEn: "Simply put: Hands-on computer training from scratch—Word documents, Excel spreadsheets, PowerPoint slides, and Windows essentials.",
+        levelsAr: "وحدات الحاسوب وICDL:\n• أساسيات الحاسوب ونظام Windows والإنترنت.\n• إنتاجية المستندات والعروض (Word وPowerPoint).\n• جداول البيانات والدوال والتقارير في Excel.",
+        levelsEn: "• Windows & Web Basics\n• Word & PowerPoint\n• Excel Spreadsheets",
         keywords: ["حاسوب", "كمبيوتر", "اوفيس", "وورد", "اكسل", "بوربوينت", "مكتب", "icdl", "computer", "office", "excel", "word"]
       },
       ai: {
@@ -579,16 +589,20 @@
         ar: "الذكاء الاصطناعي",
         en: "Artificial Intelligence",
         href: "ai.html",
-        summaryAr: "برنامج الذكاء الاصطناعي يعلمك توظيف أحدث أدوات AI وهندسة الأوامر (Prompt Engineering) لمضاعفة إنتاجيتك في الدراسة والعمل وصناعة المحتوى.",
-        summaryEn: "Our Artificial Intelligence program teaches modern AI tools and prompt engineering for study and workplace productivity.",
-        levelsAr: "ينقسم إلى 3 مستويات تطبيقية:\n• مدخل إلى الذكاء الاصطناعي وأهم الأدوات العملية.\n• هندسة الأوامر الاحترافية (Prompt Engineering).\n• مشاريع وتطبيقات عملية لبناء سير عمل ذكي في مجالك.",
-        levelsEn: "Built in 3 practical levels:\n• AI Foundations & Top Tools\n• Professional Prompt Engineering\n• Applied AI Workflow Projects",
+        summaryAr: "برنامج الذكاء الاصطناعي يعلمك توظيف أحدث أدوات AI وهندسة الأوامر لمضاعفة إنتاجيتك في الدراسة والعمل.",
+        simpleAr: "ببساطة شديدة 👇\nتتعلّم في هذه الدورة كيف تستخدم أدوات الذكاء الاصطناعي (مثل ChatGPT وGemini وغيرها) بذكاء لتلخيص الدروس، كتابة التقارير، تصميم المحتوى، وإنجاز شغلك في ربع الوقت!",
+        summaryEn: "Our AI program teaches modern AI tools and prompt engineering for study and workplace productivity.",
+        simpleEn: "Simply put: Learn how to use modern AI tools to write reports, summarize research, create content, and save hours every day!",
+        levelsAr: "مستويات الذكاء الاصطناعي:\n• مدخل إلى الذكاء الاصطناعي وأهم الأدوات العملية.\n• هندسة الأوامر الاحترافية (Prompt Engineering).\n• مشاريع وتطبيقات عملية لبناء سير عمل ذكي.",
+        levelsEn: "• AI Foundations\n• Prompt Engineering\n• Applied AI Workflows",
         keywords: ["ذكاء", "اصطناعي", "برومبت", "اوامر", "ai", "chatgpt", "gemini", "prompt"]
       }
     };
 
     const state = {
       lastCourse: null,
+      lastTopic: "welcome",
+      pendingAction: null,
       userName: null
     };
 
@@ -618,8 +632,8 @@
       <div class="oa-chat-quick" id="oa-chat-quick"></div>
       <form class="oa-chat-form" id="oa-chat-form">
         <input type="text" class="oa-chat-input" id="oa-chat-input" autocomplete="off"
-          placeholder="اسألني أي سؤال أو اكتب رقم شهادتك..."
-          data-placeholder-ar="اسألني أي سؤال أو اكتب رقم شهادتك..."
+          placeholder="اكتب سؤالك هنا بحرية..."
+          data-placeholder-ar="اكتب سؤالك هنا بحرية..."
           data-placeholder-en="Ask anything or enter a certificate ID...">
         <button type="submit" class="oa-chat-send" data-ar="إرسال" data-en="Send">إرسال</button>
       </form>
@@ -674,7 +688,7 @@
 
     const DEFAULT_CHIPS = [
       { ar: "البرامج المتاحة", en: "All Programs", qAr: "ما هي البرامج المتاحة؟", qEn: "What programs do you offer?" },
-      { ar: "ساعدني أختار دورة", en: "Recommend a Course", qAr: "ساعدني أختار الدورة المناسبة لي", qEn: "Help me choose a course" },
+      { ar: "من مالك المنصة؟", en: "Who Founded It?", qAr: "من مالك المنصة؟", qEn: "Who owns Online Academy?" },
       { ar: "طريقة التسجيل", en: "How to Register", qAr: "كيف أسجّل في دورة؟", qEn: "How do I register?" },
       { ar: "التحقق من شهادة", en: "Verify Certificate", qAr: "كيف أتحقق من شهادتي؟", qEn: "How do I verify a certificate?" }
     ];
@@ -720,7 +734,7 @@
           if (followUpChips) setQuickChips(followUpChips);
           msgsEl.scrollTop = msgsEl.scrollHeight;
         }
-      }, 32);
+      }, 28);
     }
 
     function makeWaLink(msg) {
@@ -746,6 +760,7 @@
 
     async function verifyCertInChat(certId) {
       const en = isEn();
+      state.lastTopic = "certificate";
       if (!certApiUrl) {
         return {
           text: en
@@ -771,7 +786,7 @@
         return {
           text: en
             ? `❌ I couldn't find a certificate matching "${certId}". Please double-check the number or contact us on WhatsApp.`
-            : `❌ لم أجد شهادة مطابقة للرقم «${certId}» في السجل الرسمي. تأكد من صحة الرقم أو تواصل معنا عبر واتساب للمساعدة.`,
+            : `❌ لم أجد شهادة مطابقة للرقم «${certId}» في السجل الرسمي. تأكد من كتابة الرقم بدقة أو تواصل معنا عبر واتساب للمساعدة.`,
           actions: `<a href="${makeWaLink("مرحباً Online Academy، أريد الاستفسار عن الشهادة رقم: " + certId)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Ask on WhatsApp" : "استفسر عبر واتساب"}</a>`
         };
       } catch (e) {
@@ -788,7 +803,7 @@
       const en = isEn();
       const norm = normalize(rawQuery);
 
-      // Extract user's name if introduced ("اسمي أحمد" / "my name is ...")
+      // Extract user's name if introduced
       const nameMatchAr = rawQuery.match(/(?:اسمي|انا اسمي)\s+([\u0600-\u06FFa-zA-Z]{2,20})/);
       const nameMatchEn = rawQuery.match(/(?:my name is|i am|i'm)\s+([a-zA-Z]{2,20})/i);
       if (nameMatchAr) state.userName = nameMatchAr[1];
@@ -800,34 +815,146 @@
       if (mentionedCourse) state.lastCourse = mentionedCourse;
       const activeCourse = mentionedCourse || state.lastCourse;
 
-      // 1. Greeting
-      if (hasAny(norm, ["السلام", "مرحبا", "اهلا", "هلا", "مساء", "صباح", "هاي", "hello", "hi", "hey"]) && norm.split(" ").length <= 5) {
+      // 0. "I didn't understand" / Explain simpler / Clarify
+      if (hasAny(norm, ["مافهمت", "ما فهمت", "مش فاهم", "مو فاهم", "لم افهم", "وضح", "بسط", "اشرح", "عيد", "ايش تقصد", "يعني ايش", "dont understand", "don't understand", "confused", "explain simpler", "clarify"])) {
+        if (state.lastTopic === "register") {
+          return {
+            text: en
+              ? "Let me make it super simple! To register, you only need ONE step:\n1) Tap the green WhatsApp button below, send the ready message, and our team will handle everything for you!\nOR tap Google Form, enter your name & phone, and hit Submit."
+              : `أبشر${greetName}، خلّني أبسّطها لك في خطوة واحدة بس 👇\nعندك طريقتين أسهل من بعض:\n1️⃣ اضغط زر «واتساب» الأخضر تحت، وأرسل الرسالة الجاهزة، وفريقنا بيسجّلك مباشرة.\n2️⃣ أو اضغط «جوجل فورم»، اكتب اسمك ورقمك واختر الدورة واضغط إرسال.\nأي طريقة تفضّل منهم؟`,
+            actions: `<a href="${makeWaLink("مرحباً Online Academy، أرغب في التسجيل وأحتاج مساعدة.")}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Register via WhatsApp" : "سجّلني عبر واتساب"}</a><a href="${formUrl}" target="_blank" rel="noopener" class="oa-msg-link">📝 ${en ? "Google Form" : "جوجل فورم"}</a>`,
+            chips: DEFAULT_CHIPS
+          };
+        }
+        if (state.lastTopic === "certificate") {
+          return {
+            text: en
+              ? "Very simply: every certificate has a code printed on it (like OA-2026-0001). Just type that code here in chat or on the Verify page, and you'll immediately see if it's authentic!"
+              : `ببساطة شديدة${greetName} 👇\nكل شهادة من Online Academy عليها رقم مكتوب (مثل OA-2026-0001).\nفقط اكتب هذا الرقم هنا في الشات أو في صفحة «التحقق من الشهادات»، وسيظهر لك فوراً اسم الطالب والبرنامج وتأكيد أن الشهادة صحيحة 100%!`,
+            actions: `<a href="verify.html" class="oa-msg-link">${en ? "Verify Page" : "صفحة التحقق"}</a>`,
+            chips: DEFAULT_CHIPS
+          };
+        }
+        if (state.lastCourse) {
+          return {
+            text: en ? state.lastCourse.simpleEn : state.lastCourse.simpleAr,
+            actions: `<a href="${state.lastCourse.href}" class="oa-msg-link">${en ? "Program Page" : "صفحة البرنامج"}</a><a href="${makeWaLink("مرحباً Online Academy، أرغب في الاستفسار عن دورة: " + state.lastCourse.ar)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Ask on WhatsApp" : "تواصل بواتساب"}</a>`,
+            chips: [
+              { ar: "فهمت، كيف أسجّل؟", en: "Got it, register me", qAr: "كيف أسجّل فيها؟", qEn: "How do I register?" },
+              { ar: "كم الرسوم؟", en: "Fees?", qAr: "كم الرسوم والمواعيد؟", qEn: "Fees and dates?" },
+              { ar: "برامج أخرى", en: "Other Programs", qAr: "ما هي البرامج المتاحة؟", qEn: "All programs" }
+            ]
+          };
+        }
         return {
           text: en
-            ? `Hello${greetName}! 👋 Welcome to Online Academy. Tell me what skill you want to learn (English, Speaking, Translation, Kids English, ICDL, or AI), or paste a certificate number to verify it instantly!`
-            : `أهلاً وسهلاً بك${greetName} في Online Academy! 👋\nأخبرني ما المهارة التي ترغب بتطويرها (الإنجليزي، المحادثة، الترجمة، إنجليزي الأطفال، الحاسوب، أو الذكاء الاصطناعي)، أو اكتب رقم شهادتك للتحقق منها فوراً!`,
+            ? "No problem at all! Let me make it super easy: Online Academy is an online learning platform where you study live from your phone or laptop in English, Conversation, Translation, Kids English, ICDL, or AI. Just tell me which topic interests you and I'll explain it in 2 simple lines!"
+            : `ولا يهمك أبداً${greetName}! خلّني أشرح لك ببساطة تامة 👇\nOnline Academy هي أكاديمية تدرس فيها أونلاين من جوالك أو كمبيوترك في 6 مجالات: الإنجليزي، المحادثة، الترجمة، إنجليزي الأطفال، الحاسوب، والذكاء الاصطناعي.\nقول لي بس: إيش اللي نفسك تتعلمه الآن وأنا أرتّب لك كل شيء خطوة بخطوة؟`,
+          actions: `<a href="programs.html" class="oa-msg-link">${en ? "See Programs" : "شاهد البرامج"}</a>`,
+          chips: DEFAULT_CHIPS
+        };
+      }
+
+      // 1. Founder / Owner / Director ("من مالك المنصة / متالك / صاحب / مؤسس / مدير")
+      if (hasAny(norm, ["مالك", "متالك", "مؤسس", "صاحب", "مدير", "رئيس", "انشا", "اسس", "عبدالرحمن", "عبد الرحمن", "حيدر", "owner", "founder", "ceo", "director", "who owns", "who created", "who made"])) {
+        state.lastTopic = "founder";
+        return {
+          text: en
+            ? "The owner and founder of Online Academy is Translator Abdulrahman Haidar (المترجم عبد الرحمن حيدر). You can reach the academy administration directly via WhatsApp (777113054) or Instagram (@onlineacademy_hub1)."
+            : `مالك ومؤسس منصة Online Academy هو **المترجم عبد الرحمن حيدر**. 🌟\nتسعى المنصة بإشرافه لتقديم تعليم إلكتروني احترافي في اللغات والترجمة والحاسوب والذكاء الاصطناعي بشهادات موثّقة.\nيمكنك التواصل مع إدارة الأكاديمية مباشرة عبر واتساب (777113054).`,
+          actions: `<a href="${makeWaLink("مرحباً أستاذ عبد الرحمن، أرغب في التواصل مع إدارة Online Academy.")}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp Management" : "تواصل عبر واتساب"}</a><a href="about.html" class="oa-msg-link">${en ? "About Academy" : "عن الأكاديمية"}</a>`,
+          chips: DEFAULT_CHIPS
+        };
+      }
+
+      // 2. Who are you / How are you / Greetings (ALWAYS replies warmly to any form of Salam!)
+      if (hasAny(norm, ["سلام", "السلام", "وعليكم", "مرحبا", "اهلا", "هلا", "يا هلا", "مساء", "صباح", "هاي", "هلو", "كيف حالك", "كيفك", "شخبارك", "اخبارك", "hello", "hi", "hey", "how are you"])) {
+        const isSalam = hasAny(norm, ["سلام", "السلام"]);
+        const isHowAreYou = hasAny(norm, ["كيف حالك", "كيفك", "شخبارك", "اخبارك", "how are you"]);
+        // Only short-circuit as pure greeting if they didn't ALSO ask about a specific course/fee/cert
+        if (!mentionedCourse && !hasAny(norm, ["سعر", "رسوم", "تسجيل", "شهاده", "برامج", "دورات", "مالك", "مؤسس"])) {
+          let replyAr = "";
+          if (isSalam && isHowAreYou) {
+            replyAr = `وعليكم السلام ورحمة الله وبركاته${greetName}! بخير والحمد لله، يسعدني جداً خدمتك في Online Academy. 😊\nكيف أقدر أساعدك اليوم؟ هل تبحث عن دورة معينة أم تريد التسجيل؟`;
+          } else if (isSalam) {
+            replyAr = `وعليكم السلام ورحمة الله وبركاته${greetName}! أهلاً وسهلاً بك في Online Academy. 🌹\nتفضّل، كيف أقدر أساعدك اليوم؟`;
+          } else if (isHowAreYou) {
+            replyAr = `الحمد لله بأفضل حال${greetName}! 😊 أنا جاهز لمساعدتك في كل ما يخص دورات وتسجيل وشهادات Online Academy. ماذا تحب أن تعرف؟`;
+          } else {
+            replyAr = `أهلاً وسهلاً بك${greetName} في Online Academy! 👋\nيسعدني مساعدتك اليوم — اسألني عن أي دورة أو عن طريقة التسجيل أو الشهادات!`;
+          }
+          const replyEn = `Hello${greetName}! 👋 Doing great and happy to help you with Online Academy. What would you like to know today?`;
+          return {
+            text: en ? replyEn : replyAr,
+            actions: "",
+            chips: DEFAULT_CHIPS
+          };
+        }
+      }
+
+      // 3. Who are you (bot identity)
+      if (hasAny(norm, ["من انت", "مين انت", "انت روبوت", "انت انسان", "اسمك ايه", "ايش اسمك", "who are you", "are you a bot"])) {
+        return {
+          text: en
+            ? "I'm the Smart Assistant of Online Academy! I'm here 24/7 to answer your questions about our programs, help you pick the right course, register you, and even verify certificates instantly."
+            : "أنا المساعد الذكي الرسمي لمنصة Online Academy! 🤖\nموجود هنا 24 ساعة لأجيب عن أسئلتك، أرشّح لك الدورة الأنسب، أساعدك في التسجيل، وأتحقق من شهادتك فوراً!",
           actions: "",
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 2. Ask about Levels / Details of the last/mentioned course
-      if (activeCourse && hasAny(norm, ["مستوى", "مستويات", "منهج", "محتوى", "محاور", "ندرس", "اتعلم", "تفاصيل", "ايش فيها", "levels", "curriculum", "syllabus", "modules"])) {
+      // 4. Affirmative reply ("نعم / ايوه / تمام / موافق / اوكي / يلا") following a previous question
+      if (hasAny(norm, ["نعم", "ايوه", "ايوة", "ايوا", "تمام", "موافق", "اوكي", "اوك", "يلا", "اكيد", "طيب", "yes", "yeah", "sure", "ok", "okay"]) && norm.split(" ").length <= 3) {
+        if (state.pendingAction === "course_levels" && state.lastCourse) {
+          state.pendingAction = "course_register";
+          return {
+            text: en
+              ? `Here are the levels of ${state.lastCourse.en}:\n${state.lastCourse.levelsEn}\n\nWould you like to register now?`
+              : `إليك مستويات ومسارات دورة ${state.lastCourse.ar}:\n${state.lastCourse.levelsAr}\n\nهل تحب أن أسجّلك فيها الآن عبر واتساب أو جوجل فورم؟`,
+            actions: `<a href="${makeWaLink("مرحباً Online Academy، أرغب في التسجيل في دورة: " + state.lastCourse.ar)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Register via WhatsApp" : "سجّلني بواتساب"}</a><a href="${formUrl}" target="_blank" rel="noopener" class="oa-msg-link">📝 ${en ? "Google Form" : "جوجل فورم"}</a>`,
+            chips: DEFAULT_CHIPS
+          };
+        }
+        if (state.pendingAction === "course_register" && state.lastCourse) {
+          state.pendingAction = null;
+          state.lastTopic = "register";
+          return {
+            text: en
+              ? `Awesome! Tap either button below to complete your enrollment in ${state.lastCourse.en} right away:`
+              : `ممتاز${greetName}! اضغط على الطريقة التي تفضّلها لتسجيلك فوراً في دورة ${state.lastCourse.ar}:`,
+            actions: `<a href="${makeWaLink("مرحباً Online Academy، أرغب في التسجيل في دورة: " + state.lastCourse.ar)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp" : "التسجيل عبر واتساب"}</a><a href="${formUrl}" target="_blank" rel="noopener" class="oa-msg-link">📝 ${en ? "Google Form" : "نموذج جوجل فورم"}</a>`,
+            chips: DEFAULT_CHIPS
+          };
+        }
         return {
           text: en
-            ? `Here is the structure of **${activeCourse.en}**:\n${activeCourse.levelsEn}`
-            : `إليك مسارات ومستويات برنامج ${activeCourse.ar}:\n${activeCourse.levelsAr}`,
+            ? "Great! Choose one of the quick options below or tell me what you'd like to do next."
+            : `جميل جداً${greetName}! اختر من الأزرار أدناه أو اكتب لي ما تريد معرفته الآن.`,
+          actions: "",
+          chips: DEFAULT_CHIPS
+        };
+      }
+
+      // 5. Levels / Details of active course
+      if (activeCourse && hasAny(norm, ["مستوى", "مستويات", "منهج", "محتوى", "محاور", "ندرس", "اتعلم", "تفاصيل", "ايش فيها", "levels", "curriculum", "syllabus", "modules"])) {
+        state.lastTopic = "course";
+        state.pendingAction = "course_register";
+        return {
+          text: en
+            ? `Here is the structure of ${activeCourse.en}:\n${activeCourse.levelsEn}\n\nWould you like to register now?`
+            : `إليك مسارات ومستويات برنامج ${activeCourse.ar}:\n${activeCourse.levelsAr}\n\nهل تحب التسجيل فيها الآن؟`,
           actions: `<a href="${activeCourse.href}" class="oa-msg-link">${en ? "Full Program Page" : "صفحة البرنامج"}</a><a href="${makeWaLink("مرحباً Online Academy، أرغب في التسجيل في دورة: " + activeCourse.ar)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Register via WhatsApp" : "سجّل عبر واتساب"}</a>`,
           chips: [
+            { ar: "نعم، سجّلني", en: "Yes, Register Me", qAr: "نعم", qEn: "Yes" },
             { ar: "الرسوم والمواعيد", en: "Fees & Dates", qAr: "كم الرسوم والمواعيد؟", qEn: "What are the fees and schedule?" },
-            { ar: "التسجيل الآن", en: "Register Now", qAr: "كيف أسجّل فيها؟", qEn: "How do I register?" },
-            { ar: "برامج أخرى", en: "Other Programs", qAr: "ما هي البرامج المتاحة؟", qEn: "What other programs exist?" }
+            { ar: "ما فهمت، بسّطها", en: "Explain Simpler", qAr: "ما فهمت، وضح أكثر", qEn: "Explain simpler" }
           ]
         };
       }
 
-      // 3. Fees / Price / Schedules / Duration
+      // 6. Fees / Price / Schedules / Duration
       if (hasAny(norm, ["سعر", "اسعار", "رسوم", "تكلفه", "بكم", "كم", "فلوس", "دفع", "قسط", "تخفيض", "خصم", "موعد", "مواعيد", "متى", "وقت", "مده", "كم شهر", "price", "fees", "cost", "discount", "schedule", "duration", "when"])) {
+        state.lastTopic = "fees";
         const courseNoteAr = activeCourse ? ` لدورة «${activeCourse.ar}»` : "";
         const courseNoteEn = activeCourse ? ` for ${activeCourse.en}` : "";
         const waMsg = activeCourse
@@ -835,88 +962,94 @@
           : "مرحباً Online Academy، أريد معرفة الرسوم ومواعيد الدفعات القادمة.";
         return {
           text: en
-            ? `To ensure you get the exact current fees, discounts, and next cohort dates${courseNoteEn}, our admissions team shares them directly on WhatsApp (777113054). You can also pick your preferred study time (morning, afternoon, or evening) in the registration form.`
-            : `حرصاً على إعطائك الرسوم الدقيقة والعروض الحالية وموعد الدفعة القادمة${courseNoteAr}، يزودك فريق القبول بها مباشرة عبر واتساب (777113054).\nكما يمكنك اختيار الفترة المناسبة لك (صباحاً / عصراً / مساءً) مباشرة في نموذج التسجيل.`,
+            ? `For exact current fees, discounts, and next cohort dates${courseNoteEn}, our admissions team shares them directly on WhatsApp (777113054). You can also choose morning, afternoon, or evening classes when registering.`
+            : `لمعرفة الرسوم الدقيقة والعروض الحالية وموعد الدفعة القادمة${courseNoteAr}، يزودك فريق القبول بها مباشرة عبر واتساب (777113054).\nكما يمكنك اختيار الفترة المناسبة لك (صباحاً / عصراً / مساءً) في نموذج التسجيل.`,
           actions: `<a href="${makeWaLink(waMsg)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Ask Fees on WhatsApp" : "اسأل عن الرسوم بواتساب"}</a><a href="${formUrl}" target="_blank" rel="noopener" class="oa-msg-link">📝 ${en ? "Google Form" : "نموذج التسجيل"}</a>`,
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 4. Registration / How to join
+      // 7. Registration
       if (hasAny(norm, ["تسجيل", "اسجل", "سجلني", "التحاق", "اشتراك", "انضم", "ابدا", "فورم", "نموذج", "register", "enroll", "join", "signup"])) {
+        state.lastTopic = "register";
         const cName = activeCourse ? activeCourse.ar : "";
         const waMsg = cName
           ? `مرحباً Online Academy، أرغب في التسجيل في دورة: ${cName}`
           : "مرحباً Online Academy، أرغب في التسجيل في أحد البرامج التعليمية.";
         return {
           text: en
-            ? `Enrolling${activeCourse ? ` in ${activeCourse.en}` : ""} takes less than 1 minute! Choose either our official Google Form or message us directly on WhatsApp and we'll confirm your seat right away.`
-            : `التسجيل${cName ? ` في دورة ${cName}` : ""} سهل ويستغرق أقل من دقيقة! يمكنك تعبئة نموذج Google Form الرسمي أو مراسلتنا مباشرة عبر واتساب لتأكيد مقعدك فوراً:`,
+            ? `Enrolling${activeCourse ? ` in ${activeCourse.en}` : ""} takes less than 1 minute! Choose either our official Google Form or WhatsApp below:`
+            : `التسجيل${cName ? ` في دورة ${cName}` : ""} سهل ويستغرق أقل من دقيقة! اختر الطريقة الأنسب لك من الزرين أدناه:`,
           actions: `<a href="${makeWaLink(waMsg)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp Registration" : "التسجيل عبر واتساب"}</a><a href="${formUrl}" target="_blank" rel="noopener" class="oa-msg-link">📝 ${en ? "Google Form" : "التسجيل بجوجل فورم"}</a>`,
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 5. Smart Course Recommendation (Beginner / Work / Career / Kids / Help me choose)
+      // 8. Smart Course Recommendation
       if (hasAny(norm, ["انسب", "مناسب", "اختار", "ترشح", "نصيحه", "توصيه", "وظيفه", "شغل", "عمل", "مبتدئ", "ضعيف", "صفر", "تحديد مستوى", "recommend", "choose", "beginner", "job", "career", "placement"])) {
         if (hasAny(norm, ["وظيفه", "شغل", "عمل", "سوق", "مكتب", "job", "career", "work"])) {
           state.lastCourse = COURSES.icdl;
+          state.lastTopic = "course";
           return {
             text: en
-              ? "For workplace & career readiness, I strongly recommend:\n• Computer & ICDL (Word, Excel, PowerPoint, Windows)\n• Artificial Intelligence (boost your daily productivity)\n• English Language or Translation if your job requires English."
-              : `لتجهيز نفسك بقوة لسوق العمل والوظائف${greetName}، أنصحك بهذه المسارات:\n• الحاسوب وICDL (لإتقان Word وExcel وPowerPoint).\n• الذكاء الاصطناعي (لمضاعفة إنتاجيتك اليومية في العمل).\n• اللغة الإنجليزية أو الترجمة إذا كان مجالك يتطلب لغة إنجليزية.`,
-            actions: `<a href="icdl.html" class="oa-msg-link">${en ? "ICDL" : "الحاسوب وICDL"}</a><a href="ai.html" class="oa-msg-link">${en ? "AI Program" : "الذكاء الاصطناعي"}</a><a href="english.html" class="oa-msg-link">${en ? "English" : "الإنجليزية"}</a>`,
+              ? "For workplace & career readiness, I strongly recommend:\n• Computer & ICDL (Word, Excel, PowerPoint)\n• Artificial Intelligence (boost productivity)\n• English Language or Translation."
+              : `لتجهيز نفسك بقوة لسوق العمل والوظائف${greetName}، أنصحك بهذه المسارات:\n• الحاسوب وICDL (لإتقان Word وExcel وPowerPoint).\n• الذكاء الاصطناعي (لمضاعفة إنتاجيتك اليومية).\n• اللغة الإنجليزية أو الترجمة إذا كان مجالك يتطلب لغة إنجليزية.`,
+            actions: `<a href="icdl.html" class="oa-msg-link">${en ? "ICDL" : "الحاسوب وICDL"}</a><a href="ai.html" class="oa-msg-link">${en ? "AI" : "الذكاء الاصطناعي"}</a><a href="english.html" class="oa-msg-link">${en ? "English" : "الإنجليزية"}</a>`,
             chips: [
-              { ar: "تفاصيل الحاسوب وICDL", en: "ICDL Details", qAr: "ما مستويات الحاسوب وICDL؟", qEn: "What are the ICDL modules?" },
-              { ar: "تفاصيل الذكاء الاصطناعي", en: "AI Details", qAr: "ما مستويات الذكاء الاصطناعي؟", qEn: "What are the AI levels?" },
+              { ar: "مستويات ICDL", en: "ICDL Levels", qAr: "ما مستويات الحاسوب وICDL؟", qEn: "What are the ICDL modules?" },
+              { ar: "مستويات الذكاء الاصطناعي", en: "AI Levels", qAr: "ما مستويات الذكاء الاصطناعي؟", qEn: "What are the AI levels?" },
               { ar: "التسجيل الآن", en: "Register", qAr: "كيف أسجّل؟", qEn: "How do I register?" }
             ]
           };
         }
         if (hasAny(norm, ["مبتدئ", "ضعيف", "صفر", "تحديد مستوى", "beginner", "placement"])) {
           state.lastCourse = COURSES.english;
+          state.lastTopic = "course";
           return {
             text: en
-              ? "No worries at all! Our programs start from zero with structured beginner tracks. When filling out the registration form, simply choose 'Need Placement Assessment' (أحتاج تحديد مستوى) or message us on WhatsApp and we'll place you in the exact right level."
-              : `لا تقلق أبداً${greetName}! جميع برامجنا مصممة لتبدأ معك من الصفر خطوة بخطوة.\nعند التسجيل اختر خيار «أحتاج تحديد مستوى» في النموذج، أو راسلنا عبر واتساب لنساعدك في اختيار المستوى الأنسب لك بدقة.`,
+              ? "No worries at all! Our programs start from zero. Choose 'Need Placement Assessment' in the form or message us on WhatsApp and we'll place you in the right level."
+              : `لا تقلق أبداً${greetName}! برامجنا تبدأ معك من الصفر خطوة بخطوة.\nعند التسجيل اختر «أحتاج تحديد مستوى» في النموذج، أو راسلنا بواتساب لنحدد لك المستوى الأنسب بدقة.`,
             actions: `<a href="english.html" class="oa-msg-link">${en ? "English Foundations" : "برنامج اللغة الإنجليزية"}</a><a href="${makeWaLink("مرحباً Online Academy، أرغب في تحديد مستواي والتسجيل في الدورة المناسبة.")}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp Placement" : "تحديد المستوى بواتساب"}</a>`,
             chips: DEFAULT_CHIPS
           };
         }
         return {
           text: en
-            ? "I'd love to help you choose! Tell me what your main goal is:\n1) Learn English or speak fluently?\n2) A fun program for your child?\n3) Career skills (ICDL, Translation, or AI)?"
+            ? "I'd love to help you choose! What's your main goal:\n1) Learn English or speak fluently?\n2) A fun course for your child?\n3) Career skills (ICDL, Translation, or AI)?"
             : `يسعدني مساعدتك في الاختيار${greetName}! أخبرني ما هو هدفك الرئيسي:\n• تطوير الإنجليزية أو التحدث بطلاقة؟\n• تأسيس طفلك في الإنجليزية؟\n• مهارات للعمل والدراسة (الحاسوب وICDL، الترجمة، أو الذكاء الاصطناعي)؟`,
-          actions: `<a href="programs.html" class="oa-msg-link">${en ? "Compare All 6 Programs" : "استعرض البرامج الستة"}</a>`,
+          actions: `<a href="programs.html" class="oa-msg-link">${en ? "Compare Programs" : "استعرض البرامج الستة"}</a>`,
           chips: [
-            { ar: "أريد إتقان الإنجليزي", en: "Learn English", qAr: "أريد تعلم اللغة الإنجليزية من البداية", qEn: "I am a beginner in English" },
-            { ar: "مهارات للعمل والوظيفة", en: "Career Skills", qAr: "أريد دورات للعمل والوظيفة", qEn: "Courses for job and career" },
+            { ar: "تعلّم الإنجليزي من الصفر", en: "Learn English", qAr: "أنا مبتدئ وأريد تعلم الإنجليزي", qEn: "I am a beginner in English" },
+            { ar: "دورات للعمل والوظيفة", en: "Career Skills", qAr: "أريد دورات للعمل والوظيفة", qEn: "Courses for job and career" },
             { ar: "دورة لطفلي", en: "For My Child", qAr: "أريد دورة إنجليزي لطفلي", qEn: "English course for my child" }
           ]
         };
       }
 
-      // 6. Specific Course Mentioned
+      // 9. Specific Course Mentioned
       if (mentionedCourse) {
+        state.lastTopic = "course";
+        state.pendingAction = "course_levels";
         return {
           text: en
-            ? `${mentionedCourse.summaryEn}\n\nWould you like to see its levels, or register right now?`
-            : `${mentionedCourse.summaryAr}\n\nهل تحب الاطلاع على مستويات البرنامج أو التسجيل فيه مباشرة؟`,
+            ? `${mentionedCourse.summaryEn}\n\nWould you like me to explain its levels? (Just reply "Yes"!)`
+            : `${mentionedCourse.summaryAr}\n\nهل تحب أن أشرح لك مستويات البرنامج بالتفصيل؟ (يكفي تكتب «نعم» أو تضغط الزر أدناه!)`,
           actions: `<a href="${mentionedCourse.href}" class="oa-msg-link">${en ? "Program Details" : "تفاصيل البرنامج"}</a><a href="${makeWaLink("مرحباً Online Academy، أرغب في التسجيل في دورة: " + mentionedCourse.ar)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "WhatsApp" : "سجّل بواتساب"}</a>`,
           chips: [
-            { ar: `مستويات ${mentionedCourse.ar}`, en: "View Levels", qAr: `ما هي مستويات ${mentionedCourse.ar}؟`, qEn: `What are the levels of ${mentionedCourse.en}?` },
-            { ar: "الرسوم والمواعيد", en: "Fees & Dates", qAr: "كم الرسوم والمواعيد؟", qEn: "Fees and schedule" },
-            { ar: "التسجيل عبر جوجل فورم", en: "Google Form", qAr: "كيف أسجّل؟", qEn: "How to register" }
+            { ar: "نعم، اعرض المستويات", en: "Yes, Show Levels", qAr: "نعم", qEn: "Yes" },
+            { ar: "ما فهمت، بسّطها", en: "Explain Simpler", qAr: "ما فهمت", qEn: "Explain simpler" },
+            { ar: "الرسوم والمواعيد", en: "Fees & Dates", qAr: "كم الرسوم والمواعيد؟", qEn: "Fees and schedule" }
           ]
         };
       }
 
-      // 7. All Programs List
+      // 10. All Programs List
       if (hasAny(norm, ["برامج", "دورات", "دوره", "كورسات", "كورس", "تخصصات", "تدرسون", "تقدمون", "programs", "courses"])) {
+        state.lastTopic = "programs";
         return {
           text: en
-            ? "Online Academy offers 6 specialized live online programs:\n1) English Language\n2) Conversation & Pronunciation\n3) Translation\n4) English for Kids\n5) Computer & ICDL\n6) Artificial Intelligence\n\nTap any course name or ask me about the one you're interested in!"
-            : "تقدّم منصة Online Academy ستة برامج تعليمية متخصصة عن بُعد:\n1) اللغة الإنجليزية\n2) المحادثة والنطق\n3) الترجمة\n4) الإنجليزية للأطفال\n5) الحاسوب وICDL\n6) الذكاء الاصطناعي\n\nاكتب اسم أي برنامج منها وسأشرح لك تفاصيله ومستوياته فوراً!",
+            ? "Online Academy offers 6 specialized live online programs:\n1) English Language\n2) Conversation & Pronunciation\n3) Translation\n4) English for Kids\n5) Computer & ICDL\n6) Artificial Intelligence\n\nAsk me about any of them!"
+            : "تقدّم منصة Online Academy ستة برامج تعليمية متخصصة عن بُعد:\n1) اللغة الإنجليزية\n2) المحادثة والنطق\n3) الترجمة\n4) الإنجليزية للأطفال\n5) الحاسوب وICDL\n6) الذكاء الاصطناعي\n\nاكتب اسم أي برنامج منها وسأشرحه لك بالتفصيل!",
           actions: `<a href="programs.html" class="oa-msg-link">${en ? "Browse All Programs" : "تصفح جميع البرامج"}</a>`,
           chips: [
             { ar: "اللغة الإنجليزية", en: "English", qAr: "كلمني عن اللغة الإنجليزية", qEn: "Tell me about English Language" },
@@ -927,56 +1060,59 @@
         };
       }
 
-      // 8. Certificates & Verification
+      // 11. Certificates & Verification
       if (hasAny(norm, ["شهاده", "شهادات", "تحقق", "توثيق", "معتمدة", "معتمد", "certificate", "verify", "serial"])) {
+        state.lastTopic = "certificate";
         return {
           text: en
-            ? "Yes! Every graduate receives an official Online Academy certificate with a unique serial number.\n💡 Tip: You can type your certificate number right here in this chat (e.g., OA-2026-0001) and I'll verify it for you immediately!"
-            : "نعم! يحصل الطالب عند إتمام البرنامج على شهادة رسمية من Online Academy برقم تسلسلي فريد قابل للتحقق الإلكتروني.\n💡 ميزة سريعة: يمكنك كتابة رقم شهادتك هنا مباشرة في المحادثة (مثال: OA-2026-0001) وسأتحقق لك منها فوراً!",
-          actions: `<a href="verify.html" class="oa-msg-link">${en ? "Verification Page" : "صفحة التحقق من الشهادات"}</a>`,
+            ? "Yes! Every graduate receives an official Online Academy certificate with a unique serial number.\n💡 Tip: Type your certificate number right here (e.g., OA-2026-0001) and I'll verify it immediately!"
+            : "نعم! يحصل الطالب عند إتمام البرنامج على شهادة رسمية من Online Academy برقم تسلسلي فريد قابل للتحقق الإلكتروني.\n💡 يمكنك كتابة رقم شهادتك هنا في المحادثة (مثال: OA-2026-0001) وسأتحقق لك منها فوراً!",
+          actions: `<a href="verify.html" class="oa-msg-link">${en ? "Verification Page" : "صفحة التحقق"}</a>`,
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 9. Online vs In-Person / Study from Phone / Location
+      // 12. Online vs In-Person / Study from Phone
       if (hasAny(norm, ["اونلاين", "حضوري", "مقر", "مكان", "عنوان", "وين", "فين", "اين", "جوال", "هاتف", "تلفون", "مباشر", "مسجل", "online", "phone", "mobile", "location", "where", "live"])) {
+        state.lastTopic = "study_mode";
         return {
           text: en
-            ? "All Online Academy classes are 100% live & interactive online—so you can attend from anywhere using your phone, tablet, or computer, with flexible morning, afternoon, or evening schedules!"
-            : "الدراسة في Online Academy إلكترونية ومباشرة 100% عن بُعد؛ يمكنك الحضور والتفاعل من أي مكان عبر هاتفك أو جهازك اللوحي أو الكمبيوتر، مع مرونة اختيار الفترة (صباحاً أو عصراً أو مساءً).",
+            ? "All Online Academy classes are 100% live & interactive online—attend from anywhere using your phone, tablet, or computer!"
+            : "الدراسة في Online Academy إلكترونية ومباشرة 100% عن بُعد؛ يمكنك الحضور والتفاعل من أي مكان عبر هاتفك أو جهازك اللوحي أو الكمبيوتر، مع مرونة اختيار الفترة (صباحاً / عصراً / مساءً).",
           actions: `<a href="register.html" class="oa-msg-link">${en ? "Register Now" : "سجّل الآن"}</a>`,
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 10. Contact / WhatsApp / Instagram
+      // 13. Contact / WhatsApp / Instagram
       if (hasAny(norm, ["تواصل", "رقم", "واتس", "واتساب", "انستغرام", "انستقرام", "اداره", "خدمه", "contact", "whatsapp", "phone", "instagram", "support"])) {
+        state.lastTopic = "contact";
         return {
           text: en
-            ? "You can reach Online Academy directly via:\n• WhatsApp / Phone: 777113054\n• Instagram: @onlineacademy_hub1"
+            ? "Reach Online Academy directly via:\n• WhatsApp / Phone: 777113054\n• Instagram: @onlineacademy_hub1"
             : "يسعدنا تواصلك مع إدارة Online Academy عبر:\n• واتساب واتصال مباشر: 777113054\n• إنستغرام الرسمي: @onlineacademy_hub1",
           actions: `<a href="${makeWaLink("مرحباً Online Academy، أريد التواصل مع الإدارة.")}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Open WhatsApp" : "محادثة واتساب"}</a><a href="contact.html" class="oa-msg-link">${en ? "Contact Page" : "صفحة التواصل"}</a>`,
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 11. Thanks / Bye
-      if (hasAny(norm, ["شكرا", "مشكور", "يعطيك العافيه", "تسلم", "ممتاز", "رائع", "مع السلامه", "thanks", "thank", "awesome", "bye"])) {
+      // 14. Thanks / Bye
+      if (hasAny(norm, ["شكرا", "مشكور", "يعطيك العافيه", "تسلم", "ممتاز", "رائع", "مع السلامه", "الله يسعدك", "جزاك الله", "thanks", "thank", "awesome", "bye"])) {
         return {
           text: en
-            ? `You're most welcome${greetName}! 🌟 I'm always here whenever you have another question about Online Academy.`
-            : `العفو${greetName}! 🌟 يسعدني دائماً مساعدتك، وأنا موجود هنا في أي وقت لأي استفسار آخر حول Online Academy.`,
+            ? `You're most welcome${greetName}! 🌟 I'm always here whenever you need anything from Online Academy.`
+            : `العفو${greetName}، يسعدني دائماً خدمتك! 🌟 أنا موجود هنا في أي وقت لأي استفسار آخر.`,
           actions: "",
           chips: DEFAULT_CHIPS
         };
       }
 
-      // 12. Smart Fallback with instant WhatsApp handoff
+      // 15. Smart Fallback
       return {
         text: en
-          ? `That's a great question${greetName}! For detailed personal assistance on "${rawQuery}", you can send your question directly to our team on WhatsApp with one tap, or pick a topic below:`
-          : `سؤال ممتاز${greetName}! حتى تحصل على إجابة دقيقة ومباشرة بخصوص «${rawQuery}»، يمكنك إرسال سؤالك بضغطة واحدة لفريق Online Academy عبر واتساب وسنرد عليك فوراً، أو اختر من المواضيع أسفله:`,
-        actions: `<a href="${makeWaLink("مرحباً Online Academy، لدي استفسار: " + rawQuery)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Send to WhatsApp" : "أرسل سؤالي لواتساب"}</a><a href="programs.html" class="oa-msg-link">${en ? "View Programs" : "البرامج التعليمية"}</a>`,
+          ? `Good question${greetName}! I want to make sure you get the exact answer about "${rawQuery}". Tap below to send it directly to our team on WhatsApp, or pick a topic:`
+          : `سؤال جميل${greetName}! حتى أعطيك أدق إجابة بخصوص «${rawQuery}»، يمكنك إرسال سؤالك مباشرة لفريق Online Academy عبر واتساب بضغطة واحدة، أو اختر من الأزرار أدناه:`,
+        actions: `<a href="${makeWaLink("مرحباً Online Academy، لدي استفسار: " + rawQuery)}" target="_blank" rel="noopener" class="oa-msg-link wa">💬 ${en ? "Send to WhatsApp" : "أرسل سؤالي لواتساب"}</a><a href="programs.html" class="oa-msg-link">${en ? "Programs" : "البرامج التعليمية"}</a>`,
         chips: DEFAULT_CHIPS
       };
     }
@@ -988,7 +1124,6 @@
 
       const typingEl = showTyping();
 
-      // Check if the user typed a Certificate Serial Number (e.g., OA-2026-0001)
       const certMatch = q.match(/\bOA-[A-Za-z0-9-]{3,}\b/i);
       if (certMatch) {
         const result = await verifyCertInChat(certMatch[0].toUpperCase());
@@ -1001,7 +1136,7 @@
       setTimeout(() => {
         typingEl.remove();
         streamBotMessage(reply.text, reply.actions, reply.chips);
-      }, 480);
+      }, 420);
     }
 
     let greeted = false;
@@ -1010,8 +1145,8 @@
       if (!greeted) {
         greeted = true;
         const welcome = isEn()
-          ? "Hello! 👋 I'm the Online Academy AI Assistant. Ask me about any of our 6 programs, get a personal recommendation, check how to enroll, or even type a certificate number (like OA-2026-0001) to verify it right here!"
-          : "أهلاً بك! 👋 أنا المساعد الذكي لمنصة Online Academy.\nاسألني بحرية عن أي دورة، أو اطلب مني ترشيح الدورة الأنسب لك، أو حتى اكتب رقم شهادتك هنا مباشرة للتحقق منها فوراً!";
+          ? "Hello! 👋 I'm the Online Academy AI Assistant. Ask me about our programs, our founder, how to enroll, or type a certificate number to verify it live!"
+          : "أهلاً بك! 👋 أنا المساعد الذكي لمنصة Online Academy.\nاسألني بحرية عن أي دورة، عن مؤسس المنصة، عن التسجيل، أو حتى اكتب «ما فهمت» في أي وقت وسأبسط لك الشرح خطوة بخطوة!";
         streamBotMessage(welcome, "", DEFAULT_CHIPS);
       }
       setTimeout(() => inputEl.focus(), 180);
