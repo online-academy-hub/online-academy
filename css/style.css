@@ -1880,3 +1880,43 @@ p, li, a, span, strong, .card, .verify-box, .cert-field {
     justify-content: center;
   }
 }
+
+
+/* Super AI Assistant Typing Dots & Enhanced Chat Polish */
+.oa-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 16px;
+}
+.oa-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--oa-primary);
+  opacity: 0.4;
+  animation: oaDotBounce 1.2s infinite ease-in-out;
+}
+.oa-typing span:nth-child(2) { animation-delay: 0.2s; }
+.oa-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes oaDotBounce {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.35; }
+  40% { transform: scale(1.25); opacity: 1; }
+}
+.oa-msg.bot ul {
+  margin: 6px 0 2px;
+  padding-inline-start: 16px;
+  list-style: disc;
+}
+.oa-msg.bot li {
+  margin-bottom: 3px;
+}
+.oa-chat-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  margin-inline-end: 5px;
+  box-shadow: 0 0 8px #34D399;
+}
