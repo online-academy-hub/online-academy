@@ -1489,6 +1489,27 @@
             font-size: 0.74rem !important;
           }
         }
+        /* ==================================================================
+           Crisp Brand Logo in Light Mode & Adaptive Luminous Logo in Dark Mode
+           ================================================================== */
+        .brand-logo img {
+          background: transparent !important;
+          padding: 0 !important;
+          border-radius: 10px !important;
+          opacity: 1 !important;
+          filter: contrast(1.14) saturate(1.22) !important;
+          transition: filter 0.25s ease, transform 0.25s ease !important;
+        }
+        .brand-logo:hover img {
+          transform: scale(1.04);
+        }
+        html[data-theme="dark"] .brand-logo img,
+        .site-footer .brand-logo img {
+          background: transparent !important;
+          padding: 0 !important;
+          opacity: 1 !important;
+          filter: brightness(1.5) saturate(1.35) contrast(1.12) drop-shadow(0 0 10px rgba(56, 189, 248, 0.45)) !important;
+        }
       `;
       document.head.appendChild(style);
     }
