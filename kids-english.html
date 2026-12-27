@@ -3,24 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="برنامج تأسيسي ممتع وتفاعلي يعلّم الأطفال الإنجليزية بحب وثقة.">
+  <meta name="description" content="برنامج تأسيسي ممتع وتفاعلي يعلّم الأطفال الإنجليزية بحب وثقة، مع ركن مرشد أولياء الأمور لتحديد المسار الأنسب لطفلك.">
   <title>الإنجليزية للأطفال | Online Academy</title>
-  <!-- Open Graph / WhatsApp Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Online Academy">
-  <meta property="og:locale" content="ar_AR">
-  <meta property="og:title" content="الإنجليزية للأطفال | Online Academy">
-  <meta property="og:description" content="برنامج تأسيسي ممتع وتفاعلي يعلّم الأطفال الإنجليزية بحب وثقة.">
-  <meta property="og:url" content="https://online-academy-dusky.vercel.app/kids-english.html">
-  <meta property="og:image" content="https://online-academy-dusky.vercel.app/images/og-preview.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="الإنجليزية للأطفال | Online Academy">
-  <meta name="twitter:description" content="برنامج تأسيسي ممتع وتفاعلي يعلّم الأطفال الإنجليزية بحب وثقة.">
-  <meta name="twitter:image" content="https://online-academy-dusky.vercel.app/images/og-preview.jpg">
-  <!-- End Open Graph -->
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0684B4">
@@ -29,6 +13,332 @@
   <meta name="apple-mobile-web-app-title" content="Online Academy">
   <link rel="apple-touch-icon" href="images/logo.png">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ======================================================================
+       ركن مرشد أولياء الأمور — Parents' Interactive Guide (Scoped Styles)
+       ====================================================================== */
+    .pg-wrap {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid rgba(6, 132, 180, 0.16);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(4, 75, 110, 0.08);
+    }
+    html[data-theme="dark"] .pg-wrap {
+      background: #0d2133;
+      border-color: rgba(56, 189, 248, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .pg-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .pg-step {
+      margin-bottom: 20px;
+    }
+    .pg-step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--navy, #044B6E);
+      margin-bottom: 10px;
+    }
+    html[data-theme="dark"] .pg-step-label {
+      color: #e0f2fe;
+    }
+    .pg-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary, #0684B4);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pg-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .pg-opt-btn {
+      appearance: none;
+      border: 1.5px solid rgba(6, 132, 180, 0.22);
+      background: var(--tint, #F0F8FC);
+      color: var(--midnight, #022B42);
+      border-radius: 14px;
+      padding: 12px 13px;
+      text-align: start;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+    .pg-opt-btn strong {
+      font-size: 0.93rem;
+      font-weight: 800;
+      display: block;
+    }
+    .pg-opt-btn small {
+      font-size: 0.78rem;
+      opacity: 0.82;
+      display: block;
+    }
+    .pg-opt-btn:hover {
+      border-color: var(--primary, #0684B4);
+      transform: translateY(-1px);
+    }
+    .pg-opt-btn.active {
+      background: linear-gradient(135deg, #0684B4, #044B6E);
+      border-color: #0684B4;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(6, 132, 180, 0.26);
+    }
+    .pg-opt-btn.active small {
+      color: rgba(255, 255, 255, 0.9);
+      opacity: 1;
+    }
+    html[data-theme="dark"] .pg-opt-btn {
+      background: #132c42;
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.22);
+    }
+    html[data-theme="dark"] .pg-opt-btn.active {
+      background: linear-gradient(135deg, #0891b2, #0369a1);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .pg-name-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(6, 132, 180, 0.25);
+      background: #ffffff;
+      color: #022B42;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-sizing: border-box;
+    }
+    .pg-name-input:focus {
+      border-color: #0684B4;
+      box-shadow: 0 0 0 3px rgba(6, 132, 180, 0.14);
+    }
+    html[data-theme="dark"] .pg-name-input {
+      background: #132c42;
+      color: #f8fafc;
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    /* Result Panel */
+    .pg-result {
+      background: linear-gradient(160deg, #f4fbff 0%, #ffffff 100%);
+      border: 2px solid rgba(6, 132, 180, 0.24);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme="dark"] .pg-result {
+      background: linear-gradient(160deg, #102a40 0%, #0b1e2e 100%);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .pg-result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    html[data-theme="dark"] .pg-result-badge {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+    .pg-result-title {
+      font-size: 1.28rem;
+      line-height: 1.45;
+      color: var(--midnight, #022B42);
+      margin: 0 0 8px;
+    }
+    html[data-theme="dark"] .pg-result-title {
+      color: #f0f9ff;
+    }
+    .pg-result-sub {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 18px;
+      opacity: 0.9;
+    }
+
+    .pg-box {
+      background: rgba(6, 132, 180, 0.06);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    html[data-theme="dark"] .pg-box {
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .pg-box h4 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--navy, #044B6E);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    html[data-theme="dark"] .pg-box h4 {
+      color: #7dd3fc;
+    }
+    .pg-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pg-list li {
+      position: relative;
+      padding-inline-start: 22px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .pg-list li::before {
+      content: "✓";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      color: #10B981;
+      font-weight: 900;
+    }
+
+    .pg-home-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+    }
+    html[data-theme="dark"] .pg-home-box {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .pg-home-box h4 {
+      color: #b45309;
+    }
+    html[data-theme="dark"] .pg-home-box h4 {
+      color: #fcd34d;
+    }
+
+    .pg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .pg-actions .btn {
+      flex: 1 1 200px;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Parent FAQ Accordion */
+    .pg-faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .pg-faq-item {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid rgba(6, 132, 180, 0.16);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    html[data-theme="dark"] .pg-faq-item {
+      background: #0d2133;
+      border-color: rgba(56, 189, 248, 0.2);
+    }
+    .pg-faq-item summary {
+      padding: 15px 18px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--navy, #044B6E);
+    }
+    html[data-theme="dark"] .pg-faq-item summary {
+      color: #e0f2fe;
+    }
+    .pg-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .pg-faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary, #0684B4);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .pg-faq-item[open] summary::after {
+      content: "−";
+    }
+    .pg-faq-body {
+      padding: 0 18px 16px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      opacity: 0.92;
+    }
+
+    @media (max-width: 900px) {
+      .pg-grid {
+        grid-template-columns: 1fr;
+      }
+      .pg-faq-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .pg-wrap {
+        padding: 18px 14px;
+        border-radius: 18px;
+      }
+      .pg-result {
+        padding: 18px 14px;
+      }
+      .pg-options {
+        grid-template-columns: 1fr;
+      }
+      .pg-result-title {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <header id="site-header"></header>
@@ -39,8 +349,8 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-        <span>/</span>
-        <a href="programs.html" data-ar="البرامج التعليمية" data-en="Programs">البرامج التعليمية</a>
+          <span>/</span>
+          <a href="programs.html" data-ar="البرامج التعليمية" data-en="Programs">البرامج التعليمية</a>
           <span>/</span>
           <span data-ar="الإنجليزية للأطفال" data-en="English for Kids">الإنجليزية للأطفال</span>
         </nav>
@@ -58,12 +368,12 @@
             <p data-ar="صُمم برنامج الإنجليزية للأطفال ليناسب أعمارهم واهتماماتهم عبر القصص، الأنشطة البصرية، والألعاب التعليمية التي ترسخ النطق والمفردات دون ملل." data-en="Designed specifically for young learners using stories, visual activities, and interactive exercises that make English enjoyable and memorable.">صُمم برنامج الإنجليزية للأطفال ليناسب أعمارهم واهتماماتهم عبر القصص، الأنشطة البصرية، والألعاب التعليمية التي ترسخ النطق والمفردات دون ملل.</p>
             <div style="margin-top:16px;">
               <strong data-ar="الفئة المستهدفة:" data-en="Target Audience:">الفئة المستهدفة:</strong>
-              <p style="margin-top:6px;" data-ar="الأطفال الراغبون في تأسيس قوي وممتع في اللغة الإنجليزية عن بُعد." data-en="Children building a strong, joyful foundation in English online.">الأطفال الراغبون في تأسيس قوي وممتع في اللغة الإنجليزية عن بُعد.</p>
+              <p style="margin-top:6px;" data-ar="الأطفال من عمر 5 إلى 14 سنة الراغبون في تأسيس قوي وممتع في اللغة الإنجليزية عن بُعد." data-en="Children aged 5 to 14 building a strong, joyful foundation in English online.">الأطفال من عمر 5 إلى 14 سنة الراغبون في تأسيس قوي وممتع في اللغة الإنجليزية عن بُعد.</p>
             </div>
           </div>
 
           <div class="card reveal">
-            <h2 style="margin-bottom:16px;" data-ar="ماذا ستتعلّم في هذا البرنامج؟" data-en="What You Will Learn">ماذا ستتعلّم في هذا البرنامج؟</h2>
+            <h2 style="margin-bottom:16px;" data-ar="ماذا سيتعلّم طفلك في هذا البرنامج؟" data-en="What Your Child Will Learn">ماذا سيتعلّم طفلك في هذا البرنامج؟</h2>
             <ul class="check-list">
               <li data-ar="تعليم الأصوات (Phonics) والقراءة المبكرة بأسلوب مبسط." data-en="Build early reading skills through structured phonics.">تعليم الأصوات (Phonics) والقراءة المبكرة بأسلوب مبسط.</li>
               <li data-ar="إثراء مفردات الطفل حول الأسرة والمدرسة والألوان والأنشطة." data-en="Grow everyday vocabulary around school, family, and play.">إثراء مفردات الطفل حول الأسرة والمدرسة والألوان والأنشطة.</li>
@@ -75,12 +385,148 @@
       </div>
     </section>
 
-    <section class="section section-tint">
+    <!-- ====================================================================
+         ركن مرشد أولياء الأمور التفاعلي (Interactive Parents' Guide)
+         ==================================================================== -->
+    <section class="section section-tint" id="parents-guide">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-badge" data-ar="👨‍👩‍👧‍👦 خاص بالآباء والأمهات" data-en="👨‍👩‍👧‍👦 For Moms & Dads">👨‍👩‍👧‍👦 خاص بالآباء والأمهات</span>
+          <h2 data-ar="ركن «مرشد أولياء الأمور» لاختيار مسار طفلك" data-en="Parents' Guide: Find Your Child's Best Track">ركن «مرشد أولياء الأمور» لاختيار مسار طفلك</h2>
+          <p data-ar="اختر عمر طفلك ومستواه الحالي في 15 ثانية فقط، وسنعرض لك المسار الأنسب وخطة المتابعة المنزلية البسيطة." data-en="Select your child's age and current level in 15 seconds to get a tailored learning track and simple home support plan.">اختر عمر طفلك ومستواه الحالي في 15 ثانية فقط، وسنعرض لك المسار الأنسب وخطة المتابعة المنزلية البسيطة.</p>
+        </div>
+
+        <div class="pg-wrap reveal">
+          <div class="pg-grid">
+            <!-- Left/Start: Interactive Controls -->
+            <div>
+              <div class="pg-step">
+                <div class="pg-step-label">
+                  <span class="pg-step-num">1</span>
+                  <span data-ar="كم عمر طفلك؟" data-en="How old is your child?">كم عمر طفلك؟</span>
+                </div>
+                <div class="pg-options" data-pg-group="age">
+                  <button type="button" class="pg-opt-btn active" data-value="5-7">
+                    <strong data-ar="🎈 5 – 7 سنوات" data-en="🎈 Ages 5 – 7">🎈 5 – 7 سنوات</strong>
+                    <small data-ar="بداية الحروف والأصوات" data-en="Early letters & phonics">بداية الحروف والأصوات</small>
+                  </button>
+                  <button type="button" class="pg-opt-btn" data-value="8-10">
+                    <strong data-ar="📚 8 – 10 سنوات" data-en="📚 Ages 8 – 10">📚 8 – 10 سنوات</strong>
+                    <small data-ar="القراءة وتكوين الجمل" data-en="Reading & sentences">القراءة وتكوين الجمل</small>
+                  </button>
+                  <button type="button" class="pg-opt-btn" data-value="11-14">
+                    <strong data-ar="🚀 11 – 14 سنة" data-en="🚀 Ages 11 – 14">🚀 11 – 14 سنة</strong>
+                    <small data-ar="التحدث والطلاقة المدرسية" data-en="Speaking & school fluency">التحدث والطلاقة المدرسية</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-step">
+                <div class="pg-step-label">
+                  <span class="pg-step-num">2</span>
+                  <span data-ar="ما مستوى طفلك الحالي في الإنجليزية؟" data-en="What is your child's current English level?">ما مستوى طفلك الحالي في الإنجليزية؟</span>
+                </div>
+                <div class="pg-options" data-pg-group="level">
+                  <button type="button" class="pg-opt-btn active" data-value="zero">
+                    <strong data-ar="🌱 من الصفر" data-en="🌱 Complete Beginner">🌱 من الصفر</strong>
+                    <small data-ar="لا يعرف الحروف أو قليلاً جداً" data-en="New to letters & basics">لا يعرف الحروف أو قليلاً جداً</small>
+                  </button>
+                  <button type="button" class="pg-opt-btn" data-value="basics">
+                    <strong data-ar="⭐ يعرف أساسيات" data-en="⭐ Knows Basics">⭐ يعرف أساسيات</strong>
+                    <small data-ar="يعرف الحروف وبعض الكلمات" data-en="Knows letters & some words">يعرف الحروف وبعض الكلمات</small>
+                  </button>
+                  <button type="button" class="pg-opt-btn" data-value="shy">
+                    <strong data-ar="🗣️ يقرأ لكنه يخجل" data-en="🗣️ Reads but Shy to Speak">🗣️ يقرأ لكنه يخجل</strong>
+                    <small data-ar="يحتاج ثقة ومحادثة عملية" data-en="Needs speaking confidence">يحتاج ثقة ومحادثة عملية</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-step">
+                <div class="pg-step-label">
+                  <span class="pg-step-num">3</span>
+                  <span data-ar="ما الهدف الأهم بالنسبة لك؟" data-en="What is your main goal?">ما الهدف الأهم بالنسبة لك؟</span>
+                </div>
+                <div class="pg-options" data-pg-group="goal">
+                  <button type="button" class="pg-opt-btn active" data-value="phonics">
+                    <strong data-ar="🔤 النطق والقراءة" data-en="🔤 Pronunciation & Reading">🔤 النطق والقراءة</strong>
+                    <small data-ar="تأسيس سليم بدون حفظ أعمى" data-en="Proper phonics foundation">تأسيس سليم بدون حفظ أعمى</small>
+                  </button>
+                  <button type="button" class="pg-opt-btn" data-value="speaking">
+                    <strong data-ar="💬 التحدث بثقة" data-en="💬 Confident Speaking">💬 التحدث بثقة</strong>
+                    <small data-ar="كسر الخجل والحوار اليومي" data-en="Overcome shyness">كسر الخجل والحوار اليومي</small>
+                  </button>
+                  <button type="button" class="pg-opt-btn" data-value="school">
+                    <strong data-ar="🏆 التفوق المدرسي" data-en="🏆 School Excellence">🏆 التفوق المدرسي</strong>
+                    <small data-ar="تقوية الفهم والواجبات" data-en="Boost school performance">تقوية الفهم والواجبات</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-step" style="margin-bottom:0;">
+                <label class="pg-step-label" for="pg-child-name">
+                  <span class="pg-step-num">✨</span>
+                  <span data-ar="اسم الطفل (اختياري لتخصيص الخطة)" data-en="Child's Name (optional to personalize)">اسم الطفل (اختياري لتخصيص الخطة)</span>
+                </label>
+                <input type="text" id="pg-child-name" class="pg-name-input" placeholder="مثال: يوسف أو سارة..." data-placeholder-ar="مثال: يوسف أو سارة..." data-placeholder-en="e.g., Yousef or Sara...">
+              </div>
+            </div>
+
+            <!-- Right/End: Dynamic Personalized Roadmap -->
+            <div class="pg-result" id="pg-result-card" aria-live="polite">
+              <div class="pg-result-badge" id="pg-stage-badge">المرحلة المقترحة</div>
+              <h3 class="pg-result-title" id="pg-plan-title">خطة التأسيس المقترحة لطفلك</h3>
+              <p class="pg-result-sub" id="pg-plan-desc"></p>
+
+              <div class="pg-box">
+                <h4 data-ar="🎯 ماذا سيتقن طفلك في هذا المسار؟" data-en="🎯 What Your Child Will Master">🎯 ماذا سيتقن طفلك في هذا المسار؟</h4>
+                <ul class="pg-list" id="pg-outcomes-list"></ul>
+              </div>
+
+              <div class="pg-box pg-home-box">
+                <h4 data-ar="🏡 كيف تتابعه في البيت؟ (10 دقائق فقط يومياً)" data-en="🏡 Simple Home Support (Just 10 Mins/Day)">🏡 كيف تتابعه في البيت؟ (10 دقائق فقط يومياً)</h4>
+                <ul class="pg-list" id="pg-home-tips"></ul>
+              </div>
+
+              <div class="pg-actions">
+                <a href="#" id="pg-wa-btn" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 أرسل خطة طفلي وسجّله عبر واتساب</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScrYno8kJUgainJQP7v6ZPtyEjvY6YKsJv5UWpFaOB8DRqwkQ/viewform" target="_blank" rel="noopener" class="btn btn-gold" data-ar="📝 التسجيل عبر Google Form" data-en="📝 Register via Google Form">📝 التسجيل عبر Google Form</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parent Quick FAQs -->
+        <div class="pg-faq-list reveal">
+          <details class="pg-faq-item">
+            <summary data-ar="هل سيفهم طفلي وهو يدرس أونلاين دون ملل؟" data-en="Will my child stay engaged learning online?">هل سيفهم طفلي وهو يدرس أونلاين دون ملل؟</summary>
+            <div class="pg-faq-body" data-ar="نعم! الدروس مصممة خصيصاً لتركيز الأطفال عبر صور وقصص قصيرة وألعاب صوتية وتفاعل مباشر بالاسم، بعيداً عن التلقين الممل." data-en="Yes! Classes are crafted for young attention spans using visuals, short stories, phonics games, and warm live interaction.">نعم! الدروس مصممة خصيصاً لتركيز الأطفال عبر صور وقصص قصيرة وألعاب صوتية وتفاعل مباشر بالاسم، بعيداً عن التلقين الممل.</div>
+          </details>
+
+          <details class="pg-faq-item">
+            <summary data-ar="هل يشترط أن أتقن الإنجليزية لأتابع مع طفلي؟" data-en="Do I need to know English to support my child?">هل يشترط أن أتقن الإنجليزية لأتابع مع طفلي؟</summary>
+            <div class="pg-faq-body" data-ar="أبداً! دور ولي الأمر بسيط جداً: توفير مكان هادئ وتشجيع الطفل بالكلام الإيجابي، ونحن نرسل لك متابعة مبسطة بالعربية حول تقدمه." data-en="Not at all! Your role is simply providing a calm space and positive encouragement while we send clear progress updates.">أبداً! دور ولي الأمر بسيط جداً: توفير مكان هادئ وتشجيع الطفل بالكلام الإيجابي، ونحن نرسل لك متابعة مبسطة بالعربية حول تقدمه.</div>
+          </details>
+
+          <details class="pg-faq-item">
+            <summary data-ar="ما الجهاز المطلوب لحضور الطفل؟" data-en="What device does my child need?">ما الجهاز المطلوب لحضور الطفل؟</summary>
+            <div class="pg-faq-body" data-ar="يكفي هاتف ذكي أو جهاز لوحي (تابلت) أو كمبيوتر متصل بالإنترنت، مع سماعة مريحة إن أمكن لزيادة تركيز الطفل في النطق." data-en="Any smartphone, tablet, or computer with internet works smoothly; a comfortable headset helps even more with listening and pronunciation.">يكفي هاتف ذكي أو جهاز لوحي (تابلت) أو كمبيوتر متصل بالإنترنت، مع سماعة مريحة إن أمكن لزيادة تركيز الطفل في النطق.</div>
+          </details>
+
+          <details class="pg-faq-item">
+            <summary data-ar="كيف أطمئن على مستوى تقدم طفلي؟" data-en="How will I track my child's progress?">كيف أطمئن على مستوى تقدم طفلي؟</summary>
+            <div class="pg-faq-body" data-ar="يتلقى ولي الأمر ملاحظات دورية واضحة حول مشاركة الطفل ونطقه وتطوره، بالإضافة إلى أنشطة تطبيقية قصيرة ترى أثرها بنفسك خلال أسابيع." data-en="Parents receive regular, clear feedback on participation, pronunciation, and milestones, plus fun mini-tasks you can observe at home.">يتلقى ولي الأمر ملاحظات دورية واضحة حول مشاركة الطفل ونطقه وتطوره، بالإضافة إلى أنشطة تطبيقية قصيرة ترى أثرها بنفسك خلال أسابيع.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-badge" data-ar="هيكل البرنامج" data-en="Program Structure">هيكل البرنامج</span>
           <h2 data-ar="المسارات والمستويات التدريبية" data-en="Training Tracks & Levels">المسارات والمستويات التدريبية</h2>
-          <p data-ar="خطة تدريجية مرنة تراعي مستوى المتعلم وتجمع بين التطبيق العملي والتقييم المستمر." data-en="A structured progression combining practical application and continuous evaluation.">خطة تدريجية مرنة تراعي مستوى المتعلم وتجمع بين التطبيق العملي والتقييم المستمر.</p>
+          <p data-ar="خطة تدريجية مرنة تراعي عمر ومستوى الطفل وتجمع بين المتعة والتطبيق العملي." data-en="A structured progression tailored to your child's age and level, blending fun with real practice.">خطة تدريجية مرنة تراعي عمر ومستوى الطفل وتجمع بين المتعة والتطبيق العملي.</p>
         </div>
         <div class="grid grid-3">
           <div class="card reveal">
@@ -120,6 +566,239 @@
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const state = {
+        age: "5-7",
+        level: "zero",
+        goal: "phonics",
+        childName: ""
+      };
+
+      const AGE_LABELS = {
+        "5-7": { ar: "5 – 7 سنوات", en: "Ages 5 – 7" },
+        "8-10": { ar: "8 – 10 سنوات", en: "Ages 8 – 10" },
+        "11-14": { ar: "11 – 14 سنة", en: "Ages 11 – 14" }
+      };
+
+      const LEVEL_LABELS = {
+        zero: { ar: "من الصفر", en: "Complete Beginner" },
+        basics: { ar: "يعرف الحروف وبعض الكلمات", en: "Knows Letters & Basics" },
+        shy: { ar: "يقرأ قليلاً لكنه يخجل من التحدث", en: "Reads a Little, Shy to Speak" }
+      };
+
+      const GOAL_LABELS = {
+        phonics: { ar: "تأسيس النطق والقراءة", en: "Pronunciation & Reading" },
+        speaking: { ar: "التحدث وكسر الخجل", en: "Confident Speaking" },
+        school: { ar: "التفوق المدرسي", en: "School Excellence" }
+      };
+
+      function getRecommendation() {
+        let stage = 1;
+        if (state.level === "zero") {
+          stage = 1;
+        } else if (state.level === "basics") {
+          stage = state.age === "5-7" ? 1 : 2;
+        } else {
+          stage = state.age === "5-7" ? 2 : 3;
+        }
+        if (state.goal === "speaking" && state.level !== "zero" && state.age === "11-14") {
+          stage = 3;
+        }
+
+        const plans = {
+          1: {
+            badgeAr: "المرحلة الأولى الموصى بها",
+            badgeEn: "Recommended: Stage 1",
+            titleAr: "مسار التأسيس والأصوات (Early Phonics)",
+            titleEn: "Early Phonics & Foundations Track",
+            descAr: "بداية آمنة ومحببة تبني أذن الطفل على النطق السليم وتربط الحرف بصوته وصورته بدون ضغط أو حفظ تقليدي ممل.",
+            descEn: "A warm, playful start that trains your child's ear for clear pronunciation and connects letters to sounds without boring memorization.",
+            outcomesAr: [
+              "إتقان نطق الحروف والأصوات الأساسية (Phonics) بشكل صحيح من البداية.",
+              "تعلّم مفردات يومية محببة (الأسرة، الألوان، الحيوانات، المدرسة) عبر صور وألعاب.",
+              "نطق عبارات التحية والتعريف بالنفس بثقة وابتسامة داخل الفصل."
+            ],
+            outcomesEn: [
+              "Master letter sounds (Phonics) clearly right from the start.",
+              "Build joyful everyday vocabulary (family, colors, animals, school) through games.",
+              "Say friendly greetings and self-introductions with confidence."
+            ]
+          },
+          2: {
+            badgeAr: "المرحلة الثانية الموصى بها",
+            badgeEn: "Recommended: Stage 2",
+            titleAr: "مسار القراءة وتكوين الجمل (Early Readers)",
+            titleEn: "Early Readers & Sentence Building Track",
+            descAr: "ينقل الطفل من معرفة كلمات متفرقة إلى قراءة قصص قصيرة وتكوين جمل إنجليزية صحيحة وسهلة في حياته اليومية.",
+            descEn: "Moves your child from isolated words to reading short illustrated stories and building clear everyday English sentences.",
+            outcomesAr: [
+              "دمج الأصوات لقراءة الكلمات والقصص القصيرة المصورة بسلاسة.",
+              "تكوين جمل يومية كاملة (السؤال والجواب، الوصف، والأنشطة اليومية).",
+              "تطوير الاستماع والفهم مما ينعكس مباشرة على درجاته في المدرسة."
+            ],
+            outcomesEn: [
+              "Blend sounds smoothly to read words and short illustrated stories.",
+              "Form complete everyday sentences for questions, descriptions, and routines.",
+              "Strengthen listening and comprehension, boosting school confidence."
+            ]
+          },
+          3: {
+            badgeAr: "المرحلة الثالثة الموصى بها",
+            badgeEn: "Recommended: Stage 3",
+            titleAr: "مسار التحدث والتعبير بثقة (Young Speakers)",
+            titleEn: "Young Speakers & Confident Fluency Track",
+            descAr: "مثالي لكسر حاجز الخجل وتحويل ما يعرفه الطفل من قواعد ومفردات إلى حديث تلقائي وحوارات حقيقية ممتعة.",
+            descEn: "Ideal for overcoming shyness and turning existing vocabulary into natural speaking, guided dialogues, and fun mini-presentations.",
+            outcomesAr: [
+              "كسر حاجز التردد والخجل عبر حوارات وتمثيل أدوار شيّقة داخل الفصل.",
+              "تحسين مخارج الحروف ونبرة النطق لتقترب من التحدث الطبيعي.",
+              "تقديم فقرات ومشروعات صغيرة بالإنجليزية تعزّز ثقة الطفل بنفسه."
+            ],
+            outcomesEn: [
+              "Break through shyness via engaging dialogues and role-play activities.",
+              "Refine pronunciation and natural rhythm while speaking.",
+              "Present short mini-projects in English that build lasting self-confidence."
+            ]
+          }
+        };
+
+        const goalExtraAr = {
+          phonics: "تركيز إضافي على النطق الصحيح وقواعد الصوتيات لتجنب أخطاء القراءة لاحقاً.",
+          speaking: "تشجيع مستمر للطفل على التحدث بصوت مسموع في كل حصة لكسر الخجل تدريجياً.",
+          school: "ربط المهارات المكتسبة بما يحتاجه الطفل في المدرسة ليشعر بالتميّز أمام زملائه."
+        };
+        const goalExtraEn = {
+          phonics: "Extra focus on clear phonics and sound blending for strong reading habits.",
+          speaking: "Gentle, active speaking prompts in every session to build fearless fluency.",
+          school: "Practical alignment with classroom skills so your child shines at school."
+        };
+
+        const homeTipsByAge = {
+          "5-7": {
+            ar: [
+              "اجعل المراجعة لعبة مدتها 5–10 دقائق (مثلاً: «ما لون هذه الكرة بالإنجليزي؟»).",
+              "صفّق وشجّع كل محاولة نطق حتى لو أخطأ، لأن الأمان النفسي هو سر سرعة تعلّمه.",
+              "اسأله بعد الحصة: «علّمني كلمة جديدة أخذتها اليوم!» ليشعر بالفخر كأنه المعلم."
+            ],
+            en: [
+              "Turn review into a 5–10 minute game (e.g., naming colors and objects around the room).",
+              "Celebrate every attempt warmly—feeling safe is the fastest way young kids learn.",
+              "Ask after class: 'Teach me one new word you learned today!' so they feel proud."
+            ]
+          },
+          "8-10": {
+            ar: [
+              "خصّص 10 دقائق هادئة بعد الحصة ليقرأ لك الطفل 3 جمل جديدة بصوت مرتفع.",
+              "شجّعه على استخدام كلمتين إنجليزيتين يومياً في البيت (وقت الأكل أو اللعب).",
+              "لا تقارن تقدمه بأي طفل آخر؛ تابع تطوره الشخصي أسبوعاً بعد أسبوع."
+            ],
+            en: [
+              "Set aside 10 calm minutes for your child to read 3 new sentences aloud to you.",
+              "Encourage using 2 English phrases daily during meals or playtime.",
+              "Celebrate weekly personal progress without comparing them to other children."
+            ]
+          },
+          "11-14": {
+            ar: [
+              "وفّر له مساحة هادئة وسماعة مريحة ليتحدث بحرية أثناء الفصل دون إحراج.",
+              "اطلب منه تلخيص فكرة الحصة في جملتين بالإنجليزية أو ترجمة عبارة أعجبته.",
+              "اربط التعلّم بهواياته (رياضة، تقنية، قصص) ليرى الإنجليزية مهارة ممتعة لا واجباً."
+            ],
+            en: [
+              "Give them a quiet corner and headset so they speak freely without self-consciousness.",
+              "Invite them to share a 2-sentence summary of what they practiced in class.",
+              "Connect English to their hobbies (sports, tech, stories) so it feels exciting."
+            ]
+          }
+        };
+
+        const base = plans[stage];
+        return {
+          stage,
+          badgeAr: base.badgeAr,
+          badgeEn: base.badgeEn,
+          titleAr: base.titleAr,
+          titleEn: base.titleEn,
+          descAr: base.descAr,
+          descEn: base.descEn,
+          outcomesAr: [...base.outcomesAr, goalExtraAr[state.goal]],
+          outcomesEn: [...base.outcomesEn, goalExtraEn[state.goal]],
+          homeAr: homeTipsByAge[state.age].ar,
+          homeEn: homeTipsByAge[state.age].en
+        };
+      }
+
+      function renderGuide() {
+        const en = document.documentElement.lang === "en";
+        const rec = getRecommendation();
+        const nameClean = state.childName.trim();
+
+        const badgeEl = document.getElementById("pg-stage-badge");
+        const titleEl = document.getElementById("pg-plan-title");
+        const descEl = document.getElementById("pg-plan-desc");
+        const outEl = document.getElementById("pg-outcomes-list");
+        const homeEl = document.getElementById("pg-home-tips");
+        const waBtn = document.getElementById("pg-wa-btn");
+
+        if (!badgeEl || !titleEl) return;
+
+        badgeEl.textContent = en ? rec.badgeEn : rec.badgeAr;
+        titleEl.textContent = en
+          ? (nameClean ? `${nameClean}'s Plan: ${rec.titleEn}` : rec.titleEn)
+          : (nameClean ? `خطة «${nameClean}»: ${rec.titleAr}` : rec.titleAr);
+        descEl.textContent = en ? rec.descEn : rec.descAr;
+
+        const outcomes = en ? rec.outcomesEn : rec.outcomesAr;
+        outEl.innerHTML = outcomes.map((item) => `<li>${item}</li>`).join("");
+
+        const tips = en ? rec.homeEn : rec.homeAr;
+        homeEl.innerHTML = tips.map((item) => `<li>${item}</li>`).join("");
+
+        const waNum = (window.OA_CONFIG && window.OA_CONFIG.contact && window.OA_CONFIG.contact.whatsappNumber) || "967777113054";
+        const waText = [
+          "مرحباً Online Academy، أرغب في التسجيل لطفلي في برنامج الإنجليزية للأطفال:",
+          nameClean ? `• اسم الطفل: ${nameClean}` : null,
+          `• العمر: ${AGE_LABELS[state.age].ar}`,
+          `• المستوى الحالي: ${LEVEL_LABELS[state.level].ar}`,
+          `• الهدف الأهم: ${GOAL_LABELS[state.goal].ar}`,
+          `• المسار المقترح من المرشد: ${rec.titleAr}`
+        ].filter(Boolean).join("\n");
+
+        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+        waBtn.textContent = en
+          ? (nameClean ? `💬 Send ${nameClean}'s Plan on WhatsApp` : "💬 Send Child's Plan & Enroll on WhatsApp")
+          : (nameClean ? `💬 أرسل خطة «${nameClean}» وسجّله بواتساب` : "💬 أرسل خطة طفلي وسجّله عبر واتساب");
+      }
+
+      document.querySelectorAll("[data-pg-group]").forEach((group) => {
+        const key = group.getAttribute("data-pg-group");
+        group.querySelectorAll(".pg-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".pg-opt-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state[key] = btn.getAttribute("data-value");
+            renderGuide();
+          });
+        });
+      });
+
+      const nameInput = document.getElementById("pg-child-name");
+      if (nameInput) {
+        nameInput.addEventListener("input", () => {
+          state.childName = nameInput.value;
+          renderGuide();
+        });
+      }
+
+      // تحديث تلقائي عند تبديل لغة الموقع بين العربية والإنجليزية
+      const langObserver = new MutationObserver(() => renderGuide());
+      langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+      document.addEventListener("DOMContentLoaded", renderGuide);
+      renderGuide();
+    })();
+  </script>
 
 </body>
 </html>
