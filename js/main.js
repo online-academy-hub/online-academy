@@ -612,7 +612,7 @@
     fab.id = "oa-chat-fab";
     fab.className = "oa-chat-fab";
     fab.setAttribute("aria-label", "Open Online Academy Assistant");
-    fab.innerHTML = `<span class="oa-fab-icon-wrap"><svg class="oa-ai-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3C7.03 3 3 6.58 3 11c0 2.02.84 3.87 2.22 5.27-.16 1.35-.74 2.55-1.35 3.32-.17.22-.01.54.27.51 1.66-.18 3.28-.8 4.39-1.46 1.07.24 2.23.36 3.47.36 4.97 0 9-3.58 9-8s-4.03-8-9-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.2l.95 2.45 2.45.95-2.45.95L12 14l-.95-2.45-2.45-.95 2.45-.95L12 7.2Z" fill="currentColor"/><circle cx="16.2" cy="7.6" r="1" fill="currentColor"/></svg></span><span class="oa-fab-label" data-ar="اسأل المساعد" data-en="Ask Assistant">اسأل المساعد</span>`;
+    fab.innerHTML = `<i class="oa-fab-icon-wrap" aria-hidden="true"><svg class="oa-ai-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5C12.35 6.8 14.2 8.65 18.5 9C14.2 9.35 12.35 11.2 12 15.5C11.65 11.2 9.8 9.35 5.5 9C9.8 8.65 11.65 6.8 12 2.5Z" fill="currentColor"/><path d="M18.2 13.8C18.4 15.8 19.2 16.6 21.2 16.8C19.2 17 18.4 17.8 18.2 19.8C18 17.8 17.2 17 15.2 16.8C17.2 16.6 18 15.8 18.2 13.8Z" fill="currentColor" opacity="0.92"/><path d="M6.2 15C6.35 16.4 6.95 17 8.35 17.15C6.95 17.3 6.35 17.9 6.2 19.3C6.05 17.9 5.45 17.3 4.05 17.15C5.45 17 6.05 16.4 6.2 15Z" fill="currentColor" opacity="0.78"/></svg></i><em class="oa-fab-dot" aria-hidden="true"></em><span class="oa-fab-label" data-ar="اسأل المساعد" data-en="Ask Assistant">اسأل المساعد</span>`;
     document.body.appendChild(fab);
 
     const win = document.createElement("div");
@@ -621,7 +621,7 @@
     win.innerHTML = `
       <div class="oa-chat-header">
         <div class="oa-chat-header-info">
-          <div class="oa-chat-avatar"><svg class="oa-ai-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3C7.03 3 3 6.58 3 11c0 2.02.84 3.87 2.22 5.27-.16 1.35-.74 2.55-1.35 3.32-.17.22-.01.54.27.51 1.66-.18 3.28-.8 4.39-1.46 1.07.24 2.23.36 3.47.36 4.97 0 9-3.58 9-8s-4.03-8-9-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.2l.95 2.45 2.45.95-2.45.95L12 14l-.95-2.45-2.45-.95 2.45-.95L12 7.2Z" fill="currentColor"/><circle cx="16.2" cy="7.6" r="1" fill="currentColor"/></svg></div>
+          <div class="oa-chat-avatar"><svg class="oa-ai-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5C12.35 6.8 14.2 8.65 18.5 9C14.2 9.35 12.35 11.2 12 15.5C11.65 11.2 9.8 9.35 5.5 9C9.8 8.65 11.65 6.8 12 2.5Z" fill="currentColor"/><path d="M18.2 13.8C18.4 15.8 19.2 16.6 21.2 16.8C19.2 17 18.4 17.8 18.2 19.8C18 17.8 17.2 17 15.2 16.8C17.2 16.6 18 15.8 18.2 13.8Z" fill="currentColor" opacity="0.92"/><path d="M6.2 15C6.35 16.4 6.95 17 8.35 17.15C6.95 17.3 6.35 17.9 6.2 19.3C6.05 17.9 5.45 17.3 4.05 17.15C5.45 17 6.05 16.4 6.2 15Z" fill="currentColor" opacity="0.78"/></svg></div>
           <div>
             <strong data-ar="المساعد الذكي — Online Academy" data-en="Online Academy AI Assistant">المساعد الذكي — Online Academy</strong>
             <span><i class="oa-chat-status-dot"></i><em style="font-style:normal;" data-ar="متصل الآن • يرد فوراً" data-en="Online now • Instant replies">متصل الآن • يرد فوراً</em></span>
@@ -1390,21 +1390,40 @@
           transform: translateY(-3px) scale(1.03) !important;
           box-shadow: 0 16px 36px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
         }
+        .oa-chat-fab {
+          position: fixed !important;
+          overflow: visible !important;
+        }
         .oa-fab-icon-wrap {
-          width: 30px;
-          height: 30px;
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
           background: rgba(255, 255, 255, 0.18);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          font-style: normal;
           flex-shrink: 0;
         }
         .oa-ai-svg {
-          width: 21px;
-          height: 21px;
-          display: block;
-          color: #ffffff;
+          width: 23px !important;
+          height: 23px !important;
+          display: block !important;
+          color: #ffffff !important;
+          filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.35));
+        }
+        .oa-fab-dot {
+          position: absolute;
+          top: 2px;
+          right: 2px;
+          width: 11px;
+          height: 11px;
+          border-radius: 50%;
+          background: #10B981;
+          border: 2px solid #ffffff;
+          box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+          display: block !important;
+          pointer-events: none;
         }
         .oa-chat-avatar {
           display: inline-flex !important;
@@ -1440,13 +1459,17 @@
             display: none !important;
           }
           .oa-fab-icon-wrap {
-            width: 100%;
-            height: 100%;
-            background: transparent;
+            width: 100% !important;
+            height: 100% !important;
+            background: transparent !important;
+            display: inline-flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
           }
           .oa-chat-fab .oa-ai-svg {
-            width: 28px;
-            height: 28px;
+            width: 30px !important;
+            height: 30px !important;
+            display: block !important;
           }
           .pwa-install-banner {
             bottom: 84px !important;
