@@ -472,6 +472,17 @@
       `;
       document.body.appendChild(banner);
 
+      // إخفاء تلقائي ناعم لبانر التثبيت بعد 30 ثانية حتى لا يغطي أزرار التسجيل
+      const autoHideTimer = setTimeout(() => {
+        if (banner && banner.parentNode) {
+          banner.style.transition = "opacity 0.45s ease, transform 0.45s ease";
+          banner.style.opacity = "0";
+          banner.style.transform = "translateY(14px)";
+          setTimeout(() => banner.remove(), 460);
+        }
+      }, 30000);
+      banner.addEventListener("mouseenter", () => clearTimeout(autoHideTimer), { once: true });
+
       banner.querySelector("#pwa-close-btn")?.addEventListener("click", () => {
         sessionStorage.setItem("oa_pwa_dismissed", "1");
         banner.remove();
@@ -601,7 +612,7 @@
     fab.id = "oa-chat-fab";
     fab.className = "oa-chat-fab";
     fab.setAttribute("aria-label", "Open Online Academy Assistant");
-    fab.innerHTML = `🤖 <span data-ar="اسأل المساعد" data-en="Ask Assistant">اسأل المساعد</span>`;
+    fab.innerHTML = `<span class="oa-fab-icon-wrap"><svg class="oa-ai-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3C7.03 3 3 6.58 3 11c0 2.02.84 3.87 2.22 5.27-.16 1.35-.74 2.55-1.35 3.32-.17.22-.01.54.27.51 1.66-.18 3.28-.8 4.39-1.46 1.07.24 2.23.36 3.47.36 4.97 0 9-3.58 9-8s-4.03-8-9-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.2l.95 2.45 2.45.95-2.45.95L12 14l-.95-2.45-2.45-.95 2.45-.95L12 7.2Z" fill="currentColor"/><circle cx="16.2" cy="7.6" r="1" fill="currentColor"/></svg></span><span class="oa-fab-label" data-ar="اسأل المساعد" data-en="Ask Assistant">اسأل المساعد</span>`;
     document.body.appendChild(fab);
 
     const win = document.createElement("div");
@@ -610,7 +621,7 @@
     win.innerHTML = `
       <div class="oa-chat-header">
         <div class="oa-chat-header-info">
-          <div class="oa-chat-avatar">🤖</div>
+          <div class="oa-chat-avatar"><svg class="oa-ai-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3C7.03 3 3 6.58 3 11c0 2.02.84 3.87 2.22 5.27-.16 1.35-.74 2.55-1.35 3.32-.17.22-.01.54.27.51 1.66-.18 3.28-.8 4.39-1.46 1.07.24 2.23.36 3.47.36 4.97 0 9-3.58 9-8s-4.03-8-9-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.2l.95 2.45 2.45.95-2.45.95L12 14l-.95-2.45-2.45-.95 2.45-.95L12 7.2Z" fill="currentColor"/><circle cx="16.2" cy="7.6" r="1" fill="currentColor"/></svg></div>
           <div>
             <strong data-ar="المساعد الذكي — Online Academy" data-en="Online Academy AI Assistant">المساعد الذكي — Online Academy</strong>
             <span><i class="oa-chat-status-dot"></i><em style="font-style:normal;" data-ar="متصل الآن • يرد فوراً" data-en="Online now • Instant replies">متصل الآن • يرد فوراً</em></span>
@@ -1358,6 +1369,102 @@
         }
         html[data-theme="dark"] .oa-pro-icon {
           box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        /* ==================================================================
+           Luxury AI Assistant Orb + Compact Non-Intrusive PWA Banner
+           ================================================================== */
+        .oa-chat-fab {
+          background: linear-gradient(135deg, #0684B4 0%, #0284C7 52%, #2563EB 100%) !important;
+          color: #ffffff !important;
+          border: 1px solid rgba(255, 255, 255, 0.28) !important;
+          box-shadow: 0 12px 30px rgba(6, 132, 180, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+          padding: 10px 18px 10px 14px !important;
+          border-radius: 999px !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 10px !important;
+          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+          backdrop-filter: blur(10px);
+        }
+        .oa-chat-fab:hover {
+          transform: translateY(-3px) scale(1.03) !important;
+          box-shadow: 0 16px 36px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+        }
+        .oa-fab-icon-wrap {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.18);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .oa-ai-svg {
+          width: 21px;
+          height: 21px;
+          display: block;
+          color: #ffffff;
+        }
+        .oa-chat-avatar {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          background: linear-gradient(135deg, #0684B4, #2563EB) !important;
+          color: #ffffff !important;
+        }
+
+        /* Compact, non-intrusive PWA install toast */
+        .pwa-install-banner {
+          max-width: 310px !important;
+          padding: 10px 12px !important;
+          border-radius: 16px !important;
+          box-shadow: 0 10px 28px rgba(2, 43, 66, 0.28) !important;
+          backdrop-filter: blur(12px) !important;
+        }
+
+        /* Mobile: sleek 56x56 circular glowing orb, zero text clutter */
+        @media (max-width: 768px) {
+          .oa-chat-fab {
+            width: 56px !important;
+            height: 56px !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            justify-content: center !important;
+            bottom: 18px !important;
+            left: 16px !important;
+            right: auto !important;
+            box-shadow: 0 10px 26px rgba(6, 132, 180, 0.48), 0 0 0 4px rgba(6, 132, 180, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+          }
+          .oa-chat-fab .oa-fab-label {
+            display: none !important;
+          }
+          .oa-fab-icon-wrap {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+          }
+          .oa-chat-fab .oa-ai-svg {
+            width: 28px;
+            height: 28px;
+          }
+          .pwa-install-banner {
+            bottom: 84px !important;
+            left: 14px !important;
+            right: 14px !important;
+            max-width: none !important;
+            padding: 9px 12px !important;
+          }
+          .pwa-install-banner img {
+            width: 34px !important;
+            height: 34px !important;
+          }
+          .pwa-install-info strong {
+            font-size: 0.84rem !important;
+          }
+          .pwa-install-info span {
+            font-size: 0.74rem !important;
+          }
         }
       `;
       document.head.appendChild(style);
