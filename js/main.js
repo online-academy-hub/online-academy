@@ -1510,6 +1510,21 @@
           opacity: 1 !important;
           filter: brightness(1.5) saturate(1.35) contrast(1.12) drop-shadow(0 0 10px rgba(56, 189, 248, 0.45)) !important;
         }
+        /* Fix clipped bottom dots of Arabic "ي" in "أونلاين أكاديمي" */
+        .brand-text {
+          gap: 2px !important;
+          line-height: 1.45 !important;
+        }
+        .brand-name {
+          line-height: 1.65 !important;
+          padding-top: 2px !important;
+          padding-bottom: 5px !important;
+          overflow: visible !important;
+        }
+        .brand-tagline {
+          line-height: 1.45 !important;
+          padding-bottom: 2px !important;
+        }
       `;
       document.head.appendChild(style);
     }
