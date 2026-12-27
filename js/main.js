@@ -203,17 +203,7 @@
       </div>
     `;
 
-    // Floating WhatsApp button
-    if (!document.getElementById("whatsapp-float")) {
-      const waBtn = document.createElement("a");
-      waBtn.id = "whatsapp-float";
-      waBtn.className = "whatsapp-float";
-      waBtn.href = `https://wa.me/${waNum}`;
-      waBtn.target = "_blank";
-      waBtn.rel = "noopener";
-      waBtn.innerHTML = `💬 <span data-ar="واتساب الأكاديمية" data-en="WhatsApp Us">واتساب الأكاديمية</span>`;
-      document.body.appendChild(waBtn);
-    }
+    // Floating WhatsApp button removed per user request
   }
 
   /* 5. Language Switching (Arabic RTL <-> English LTR) */
@@ -1252,9 +1242,227 @@
     }
   }
 
+
+  /* ==========================================================================
+     Upgrade Course & Feature Emojis -> Bespoke Luxury Vector SVG Icons
+     يعمل تلقائياً على جميع صفحات الموقع من ملف main.js فقط
+     ========================================================================== */
+  function upgradeCourseIcons() {
+    if (!document.getElementById("oa-vector-icon-styles")) {
+      const style = document.createElement("style");
+      style.id = "oa-vector-icon-styles";
+      style.textContent = `
+        .card-icon.oa-pro-icon {
+          width: 60px;
+          height: 60px;
+          border-radius: 18px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--oa-ic-bg, linear-gradient(135deg, #0684B4, #044B6E));
+          color: #ffffff;
+          box-shadow: 0 10px 24px var(--oa-ic-shadow, rgba(6, 132, 180, 0.28)), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+          position: relative;
+          overflow: hidden;
+          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+          flex-shrink: 0;
+        }
+        .card-icon.oa-pro-icon::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 22% 18%, rgba(255,255,255,0.32), transparent 60%);
+          pointer-events: none;
+        }
+        .card:hover .card-icon.oa-pro-icon {
+          transform: translateY(-4px) scale(1.05);
+          box-shadow: 0 14px 30px var(--oa-ic-shadow, rgba(6, 132, 180, 0.38)), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .card-icon.oa-pro-icon svg {
+          width: 30px;
+          height: 30px;
+          position: relative;
+          z-index: 1;
+        }
+        .page-hero h1.oa-hero-has-icon {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+        .oa-hero-icon-badge {
+          width: 48px;
+          height: 48px;
+          border-radius: 15px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--oa-ic-bg, linear-gradient(135deg, #0684B4, #044B6E));
+          color: #ffffff;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+          flex-shrink: 0;
+        }
+        .oa-hero-icon-badge svg {
+          width: 26px;
+          height: 26px;
+        }
+        @media (max-width: 600px) {
+          .card-icon.oa-pro-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+          }
+          .card-icon.oa-pro-icon svg {
+            width: 27px;
+            height: 27px;
+          }
+          .oa-hero-icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+          }
+          .oa-hero-icon-badge svg {
+            width: 22px;
+            height: 22px;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const ICON_MAP = {
+      // 1. اللغة الإنجليزية — كتاب مفتوح مع لمسة أكاديمية راقية
+      "📘": {
+        bg: "linear-gradient(135deg, #0684B4 0%, #035388 100%)",
+        shadow: "rgba(6, 132, 180, 0.34)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15.5a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16.5v-11Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15.5a2 2 0 0 1 2-1.5h5.5a2.5 2.5 0 0 0 2.5-2.5v-11Z"/>
+          <path d="M6 8h3M6 11.5h3M15 8h3M15 11.5h3"/>
+        </svg>`
+      },
+      // 2. المحادثة والنطق — ميكروفون استوديو + موجات صوتية
+      "🎙️": {
+        bg: "linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)",
+        shadow: "rgba(37, 99, 235, 0.34)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2.5" width="6" height="11" rx="3"/>
+          <path d="M5 10.5a7 7 0 0 0 14 0"/>
+          <path d="M12 17.5V21.5M8.5 21.5h7"/>
+          <path d="M2.5 8.5v3M21.5 8.5v3"/>
+        </svg>`
+      },
+      // 3. الترجمة — رمز ترجمة احترافي ثنائي اللغة (ع ⇄ A)
+      "🔄": {
+        bg: "linear-gradient(135deg, #0D9488 0%, #047857 100%)",
+        shadow: "rgba(13, 148, 136, 0.34)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5h8M8 3v2M5.5 5c.4 3.2 2.4 6 5.5 7.5M10.5 5c-.7 2.8-2.6 5.2-5.5 7"/>
+          <path d="M13.5 19.5l3.2-8.5 3.3 8.5M14.7 16.8h4.1"/>
+          <path d="M15 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v2M9 19.5H4.5A1.5 1.5 0 0 1 3 18v-2"/>
+        </svg>`
+      },
+      // 4. الإنجليزية للأطفال — نجمة إبداعية وقبعة/مكعبات تعلم أنيقة
+      "🧸": {
+        bg: "linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)",
+        shadow: "rgba(245, 158, 11, 0.36)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 13.8 7.8 16l.8-4.7L5.2 8l4.7-.7L12 3Z"/>
+          <path d="M4 19.5c2.2-1.4 5.1-2 8-2s5.8.6 8 2"/>
+        </svg>`
+      },
+      // 5. الحاسوب وICDL — شاشة احترافية مع علامة إتقان
+      "🖥️": {
+        bg: "linear-gradient(135deg, #1E3A8A 0%, #0684B4 100%)",
+        shadow: "rgba(30, 58, 138, 0.34)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/>
+          <path d="M8.5 20.5h7M12 16.5v4"/>
+          <path d="M8.5 10.2l2.3 2.3 4.7-4.7"/>
+        </svg>`
+      },
+      // 6. الذكاء الاصطناعي — شريحة ذكاء اصطناعي + بريق عصري
+      "🤖": {
+        bg: "linear-gradient(135deg, #7C3AED 0%, #0684B4 100%)",
+        shadow: "rgba(124, 58, 237, 0.35)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="6" width="12" height="12" rx="3"/>
+          <path d="M12 9.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="currentColor" stroke="none"/>
+          <path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>
+        </svg>`
+      },
+      // أيقونات مزايا الصفحة الرئيسية لتناسق كامل بدون إيموجي عشوائية
+      "🎓": {
+        bg: "linear-gradient(135deg, #0684B4 0%, #044B6E 100%)",
+        shadow: "rgba(6, 132, 180, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 10L12 5 2 10l10 5 10-5Z"/>
+          <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+          <path d="M22 10v6"/>
+        </svg>`
+      },
+      "💻": {
+        bg: "linear-gradient(135deg, #0284C7 0%, #0369A1 100%)",
+        shadow: "rgba(2, 132, 199, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/>
+          <path d="M2 19.5h20"/>
+          <circle cx="12" cy="10.2" r="2.2"/>
+        </svg>`
+      },
+      "🛡️": {
+        bg: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+        shadow: "rgba(5, 150, 105, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5l7.5 3v6c0 5-3.2 8.7-7.5 10-4.3-1.3-7.5-5-7.5-10v-6l7.5-3Z"/>
+          <path d="M8.8 12.2l2.2 2.2 4.4-4.4"/>
+        </svg>`
+      },
+      "🌐": {
+        bg: "linear-gradient(135deg, #0D9488 0%, #0684B4 100%)",
+        shadow: "rgba(6, 132, 180, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>
+        </svg>`
+      }
+    };
+
+    // 1. استبدال أيقونات البطاقات (.card-icon)
+    document.querySelectorAll(".card-icon").forEach((el) => {
+      const raw = (el.textContent || "").trim();
+      const spec = ICON_MAP[raw] || ICON_MAP[raw.replace(/\uFE0F/g, "")];
+      if (!spec) return;
+      el.classList.add("oa-pro-icon");
+      el.style.setProperty("--oa-ic-bg", spec.bg);
+      el.style.setProperty("--oa-ic-shadow", spec.shadow);
+      el.innerHTML = spec.svg;
+    });
+
+    // 2. استبدال الإيموجي في عناوين صفحات الدورات (h1) بشارة SVG متناسقة تحافظ على تبديل اللغة
+    document.querySelectorAll(".page-hero h1").forEach((h1) => {
+      const text = (h1.textContent || "").trim();
+      for (const emoji of Object.keys(ICON_MAP)) {
+        if (text.startsWith(emoji)) {
+          const spec = ICON_MAP[emoji];
+          const ar = (h1.getAttribute("data-ar") || text).replace(emoji, "").trim();
+          const en = (h1.getAttribute("data-en") || text).replace(emoji, "").trim();
+          h1.removeAttribute("data-ar");
+          h1.removeAttribute("data-en");
+          h1.classList.add("oa-hero-has-icon");
+          h1.innerHTML =
+            `<span class="oa-hero-icon-badge" style="--oa-ic-bg:${spec.bg};">${spec.svg}</span>` +
+            `<span data-ar="${ar}" data-en="${en}">${document.documentElement.lang === "en" ? en : ar}</span>`;
+          break;
+        }
+      }
+    });
+  }
+
   /* Initialize Everything */
   document.addEventListener("DOMContentLoaded", () => {
     applyThemeColors();
+    upgradeCourseIcons();
     renderHeader();
     renderFooter();
     initHeroSlider();
