@@ -16,7 +16,7 @@
     if (cfg.colors.primaryLight) root.setProperty("--oa-primary-light", cfg.colors.primaryLight);
     if (cfg.colors.navy) root.setProperty("--oa-navy", cfg.colors.navy);
     if (cfg.colors.midnight) root.setProperty("--oa-midnight", cfg.colors.midnight);
-    if (cfg.colors.tint) root.setProperty("--oa-tint", cfg.colors.tint);
+    // --oa-tint is controlled by CSS so Dark Mode switches cleanly
     if (cfg.colors.success) root.setProperty("--oa-success", cfg.colors.success);
     if (cfg.colors.gold) root.setProperty("--oa-gold", cfg.colors.gold);
   }
@@ -1326,6 +1326,39 @@
             height: 22px;
           }
         }
+
+        /* Full Dark Mode Polish (fixes white .section-tint, active nav pill, badges & non-course icons) */
+        html[data-theme="dark"] .section-tint {
+          background-color: #0b1c2a !important;
+        }
+        html[data-theme="dark"] .nav-link.active,
+        html[data-theme="dark"] .nav-link:hover {
+          background: rgba(6, 132, 180, 0.24) !important;
+          color: #7DD3FC !important;
+        }
+        html[data-theme="dark"] .section-badge {
+          background: rgba(6, 132, 180, 0.22) !important;
+          color: #7DD3FC !important;
+        }
+        html[data-theme="dark"] .section-header p {
+          color: #9BB8CA !important;
+        }
+        html[data-theme="dark"] .card-icon:not(.oa-pro-icon) {
+          background: #13324A !important;
+          color: #7DD3FC !important;
+        }
+        html[data-theme="dark"] .btn-outline {
+          border-color: rgba(56, 189, 248, 0.55) !important;
+          color: #7DD3FC !important;
+        }
+        html[data-theme="dark"] .btn-outline:hover {
+          background: #0684B4 !important;
+          border-color: #0684B4 !important;
+          color: #ffffff !important;
+        }
+        html[data-theme="dark"] .oa-pro-icon {
+          box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
       `;
       document.head.appendChild(style);
     }
@@ -1416,6 +1449,48 @@
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2.5l7.5 3v6c0 5-3.2 8.7-7.5 10-4.3-1.3-7.5-5-7.5-10v-6l7.5-3Z"/>
           <path d="M8.8 12.2l2.2 2.2 4.4-4.4"/>
+        </svg>`
+      },
+      "🎯": {
+        bg: "linear-gradient(135deg, #0684B4 0%, #044B6E 100%)",
+        shadow: "rgba(6, 132, 180, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>`
+      },
+      "🚀": {
+        bg: "linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)",
+        shadow: "rgba(37, 99, 235, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 13a7 7 0 0 1 6-6l8-3-3 8a7 7 0 0 1-6 6l-5-5Z"/><path d="M9 15l-4 4M14 10h.01"/>
+        </svg>`
+      },
+      "💎": {
+        bg: "linear-gradient(135deg, #0D9488 0%, #0684B4 100%)",
+        shadow: "rgba(13, 148, 136, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 4h12l4 5-10 11L2 9l4-5Z"/><path d="M2 9h20M12 20L8.5 9 12 4l3.5 5L12 20Z"/>
+        </svg>`
+      },
+      "📱": {
+        bg: "linear-gradient(135deg, #10B981 0%, #047857 100%)",
+        shadow: "rgba(16, 185, 129, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>
+        </svg>`
+      },
+      "📷": {
+        bg: "linear-gradient(135deg, #E1306C 0%, #F59E0B 100%)",
+        shadow: "rgba(225, 48, 108, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>`
+      },
+      "📝": {
+        bg: "linear-gradient(135deg, #0684B4 0%, #1D4ED8 100%)",
+        shadow: "rgba(6, 132, 180, 0.3)",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>
         </svg>`
       },
       "🌐": {
